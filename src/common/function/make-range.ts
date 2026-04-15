@@ -1,0 +1,1 @@
+export const makeRange = (qtd: number) => [... new Array(Number.parseInt(qtd.toString())).fill(undefined).keys()]

@@ -1,0 +1,1 @@
+[ ] Revisar todos os IDs de chave primária, para todas as entidades, trocar todos nos nomes por uuid nas PKs e FKs, e, mudar suas tipificações para string ou UUID
