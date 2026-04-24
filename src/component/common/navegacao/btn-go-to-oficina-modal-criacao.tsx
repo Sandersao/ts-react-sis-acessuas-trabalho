@@ -3,5 +3,5 @@ type BtnGoToOficinaModalCriacaoProps = {
 }
 
 export default function BtnGoToOficinaModalCriacao({onClick} : Readonly<BtnGoToOficinaModalCriacaoProps>) {
-    return <button onClick={() => onClick?.()}>Adicionar</button>
+    return <button onClick={() => onClick?.()} className="button-secondary">Adicionar</button>
 }

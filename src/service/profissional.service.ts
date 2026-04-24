@@ -1,11 +1,12 @@
+import type { UUID } from "../common/function/makeUuid";
 import { profissionalListMock } from "../volatile/mock/profissionais";
 
 type ProfissionalListarPropos = {
-  id?: number;
+  id?: UUID;
   corpoTecnico?: {
-    coordenadorId: number;
-    tecnicoNivelMedioId: number;
-    tecnicoNivelSuperiorId: number;
+    coordenadorId: UUID;
+    tecnicoNivelMedioId: UUID;
+    tecnicoNivelSuperiorId: UUID;
   };
 };
 
@@ -19,20 +20,20 @@ class ProfissionalService {
       const coordenadorFetch = profissionalListMock.find(
         (p) => p.id === corpoTecnico.coordenadorId
       );
-      if (coordenadorFetch !== undefined) {
-        coordenadorFetch.vinculo = "coordenador";
+      if (coordenadorFetch?.vinculo !== undefined) {
+        coordenadorFetch.vinculo.vinculoTipo = "coordenador";
       }
       const tecnicoNivelMedioFetch = profissionalListMock.find(
         (p) => p.id === corpoTecnico.tecnicoNivelMedioId
       );
-      if (tecnicoNivelMedioFetch !== undefined) {
-        tecnicoNivelMedioFetch.vinculo = "medio";
+      if (tecnicoNivelMedioFetch?.vinculo !== undefined) {
+        tecnicoNivelMedioFetch.vinculo.vinculoTipo = "medio";
       }
       const tecnicoNivelSuperiorFetch = profissionalListMock.find(
         (p) => p.id === corpoTecnico?.tecnicoNivelSuperiorId
       );
-      if (tecnicoNivelSuperiorFetch !== undefined) {
-        tecnicoNivelSuperiorFetch.vinculo = "superior";
+      if (tecnicoNivelSuperiorFetch?.vinculo !== undefined) {
+        tecnicoNivelSuperiorFetch.vinculo.vinculoTipo = "superior";
       }
       profissionalList = [
         ...[

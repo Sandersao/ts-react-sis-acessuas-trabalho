@@ -16,8 +16,8 @@ import { BtnGoToGrupoInativar } from "../../component/common/navegacao/btn-go-to
 import { makeGrupoService } from "../../service/grupo.service";
 import { makeOficinaService } from "../../service/oficina.service";
 import type { OficinaResponse } from "../../common/interface/oficina";
-import type { ParticipanteResponse } from "../../common/interface/participante";
 import { makeParticipanteService } from "../../service/participante/participante.service";
+import type { ParticipanteResponse } from "../../service/participante/participante.response";
 
 const grupoService = makeGrupoService();
 const oficinaService = makeOficinaService();
@@ -45,7 +45,7 @@ function GrupoDetalharScreen() {
   return (
     <>
       <BtnGoToGrupoListar label="Voltar" />
-      <h1>Detalhe do grupo: {grupo?.nome}</h1>
+      <h1 className="titulo">Detalhe do grupo: {grupo?.nome}</h1>
       {grupo !== undefined && (
         <>
           <GrupoDetalhar grupo={grupo} />
@@ -54,21 +54,21 @@ function GrupoDetalharScreen() {
         </>
       )}
 
-      <h1>Participantes</h1>
+      <h1 className="titulo">Participantes</h1>
       <ParticipanteLista participanteList={participanteList} />
 
-      <h1>Oficinas</h1>
+      <h1 className="titulo">Oficinas</h1>
       <OficinaLista oficinaList={oficinaList} />
 
-      <h1>Corpo técnico</h1>
+      <h1 className="titulo">Corpo técnico</h1>
       <ProfissionalLista grupo={grupo} />
 
-      <h1>CRAS</h1>
+      <h1 className="titulo">CRAS</h1>
       <OrgaoDetalhar orgaoId={grupo?.crasId} />
 
       {grupo?.orgaoExeucaoId && (
         <>
-          <h1>Local de execução indireta</h1>
+          <h1 className="titulo">Local de execução indireta</h1>
           <OrgaoDetalhar orgaoId={grupo?.orgaoExeucaoId} />
         </>
       )}

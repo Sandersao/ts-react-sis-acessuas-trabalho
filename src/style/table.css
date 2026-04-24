@@ -1,0 +1,44 @@
+table{
+    border-spacing: 0;
+    width: calc(100% - 1em);
+    margin: .5em;
+    border-radius: .25em;
+    overflow: hidden;
+}
+
+table thead{
+    background-color: var(--tabela-header-bg);
+    color: var(--texto-light);
+}
+
+table tbody tr:nth-child(even) {
+  background: #f5f5f5;
+}
+
+table tbody tr:nth-child(odd) {
+  background: var(--tabela-row-zebrado-odd-bg);
+}
+
+table tbody tr:hover {
+  background: var(--tabela-row-zebrado-hover-bg);
+}
+
+
+table td, table th {
+    padding: .5em;
+}
+
+table th {
+  background: #1b5e20;
+  color: white;
+  text-align: left;
+}
+
+table tbody th {
+  font-weight: normal;
+  text-align: right;
+}
+
+table th.actions {
+  width: 0px;
+}

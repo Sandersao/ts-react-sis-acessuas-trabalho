@@ -86,7 +86,7 @@ export default function GrupoCriarScreen() {
   const navigate = useNavigate();
   const [modalAberta, setModalAberta] = useState<GrupoCriarModal>();
 
-  const [grupo, setGrupo] = useState<GrupoCadastrarRequest>({ id: makeUuid() });
+  const [grupo, setGrupo] = useState<GrupoCadastrarRequest>({ id: makeUuid(), modoExecucao: {tipo: 'direta'} });
   const [oficinaList, setOficinaList] = useState<OficinaResponse[]>([]);
   const [participanteList, setParticipanteList] = useState<
     ParticipanteResponse[]
@@ -117,10 +117,10 @@ export default function GrupoCriarScreen() {
     <>
       <BtnGoToGrupoListar label="Voltar" />
 
-      <h3>Grupo</h3>
+      <h1 className="titulo">Grupo</h1>
       <GrupoFormulario setGrupo={setGrupo} grupo={grupo} />
 
-      <h3>Oficina</h3>
+      <h1 className="titulo">Oficina</h1>
       <Modal
         title="Criação de oficina"
         isOpen={modalAberta === "oficina-cadastro"}
@@ -140,7 +140,7 @@ export default function GrupoCriarScreen() {
         acaoList={btnOficinaRemover}
       />
 
-      <h3>Participantes</h3>
+      <h1 className="titulo">Participantes</h1>
       <Modal
         title="Vinculo de participante"
         isOpen={modalAberta === "participante-vinculo"}
@@ -169,6 +169,7 @@ export default function GrupoCriarScreen() {
           button.disabled = true;
           persistir({ grupo, oficinaList, participanteList }, button, navigate);
         }}
+        className="button-primary"
       >
         Concluir grupo
       </button>

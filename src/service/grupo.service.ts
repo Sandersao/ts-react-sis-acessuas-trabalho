@@ -11,7 +11,6 @@ class GrupoService {
       id = (id as number).toString();
     }
     let grupoList = [...(grupoListMock ?? [])];
-    console.log(id, grupoList);
     if (id) {
       grupoList = grupoList.filter((g) => g.id === id);
     }

@@ -3,6 +3,7 @@ import type {
   OficinaFormRequest,
   OficinaResponse,
 } from "../../../common/interface/oficina";
+import { Text } from "./raw/text";
 
 type InputArgumentoProps = {
   setOficinaForm: React.Dispatch<React.SetStateAction<OficinaFormRequest>>;
@@ -16,16 +17,12 @@ export function InputArgumento({
   const [argumentoOutroValue, setArgumentoOutroValue] = useState<string>();
   return (
     <>
-      <label>
-        <span>Outros argumentos: </span>
-        <input
-          type="text"
-          onInput={(e) =>
-            setArgumentoOutroValue((e.target as HTMLInputElement).value)
+      <div className="grid no-wrap">
+        <Text label="Outros argumentos" onChange={(e) =>
+            setArgumentoOutroValue(e.target.value)
           }
-          value={argumentoOutroValue}
-        />
-        <button
+          value={argumentoOutroValue} className="obj-9"/>
+        <button className="button-secondary"
           onClick={() => {
             if (!argumentoOutroValue) {
               return;
@@ -45,7 +42,7 @@ export function InputArgumento({
         >
           +
         </button>
-      </label>
+      </div>
       <br />
       <table>
         <thead>
@@ -58,7 +55,7 @@ export function InputArgumento({
             <tr key={ao}>
               <td>{ao}</td>
               <td>
-                <button
+                <button className="button-secondary"
                   onClick={() => {
                     let auxAgumentoOutros: string[] =
                       oficina.argumentoList.filter(
@@ -70,7 +67,7 @@ export function InputArgumento({
                     });
                   }}
                 >
-                  -
+                  Remover
                 </button>
               </td>
             </tr>

@@ -18,13 +18,16 @@ export function Modal({ title, isOpen, onClose, children }: ModalProps) {
     <>
       <button style={overlayStyle} onClick={onClose}></button>
       <div style={contentStyle}>
-        <div style={{display: "flex"}}>
-          <h3 style={{flex: 1}}>{title}</h3>
-          <button onClick={onClose}>X</button>
+        <div className="grid no-wrap">
+          <h3 className="titulo">{title}</h3>
+          <button
+            onClick={onClose}
+            className="button-danger"
+          >
+            X
+          </button>
         </div>
-        <div style={subContainerStyle}>
-          {children}
-        </div>
+        <div style={subContainerStyle}>{children}</div>
       </div>
     </>,
     modalRoot
@@ -52,10 +55,10 @@ const contentStyle: React.CSSProperties = {
   left: "50%",
   position: "fixed",
   transform: "translate(-50%, -50%)",
-  maxHeight: 'calc(80Vh - 40px)',
+  maxHeight: "calc(80Vh - 40px)",
 };
 
 const subContainerStyle: React.CSSProperties = {
-  overflowY: 'auto',
-  maxHeight: 'calc(70vh - 1.17em - calc(1em * 2))',
-}
+  overflowY: "auto",
+  maxHeight: "calc(70vh - 1.17em - calc(1em * 2))",
+};

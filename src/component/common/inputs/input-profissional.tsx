@@ -1,41 +1,54 @@
 import { profissionalListMock } from "../../../volatile/mock/profissionais";
-import type { ProfissionalResponseFromacao } from "../../../common/interface/profissional";
-import type { FormEvent } from "react";
+import type {
+  ProfissionalResponse,
+  ProfissionalResponseFromacao,
+} from "../../../common/interface/profissional";
+import { useEffect, useState } from "react";
+import { Select, type SelectCustomEvent } from "./raw/select";
 
 type ProfissionalProps = {
-  value?: string;
-  onChange?: (id: number) => void;
+  value?: number;
   label?: string;
+  onChange?: (e: SelectCustomEvent<number>) => void;
+  orgaoId?: string;
   formacaoList?: ProfissionalResponseFromacao[];
-  disabledIdList?: (number | undefined)[];
-  onInput?: (e: FormEvent<HTMLSelectElement>) => void;
+  removedIdList?: (number | undefined)[];
 };
 
 export default function InputProfissional({
-  onChange,
   label,
-  formacaoList,
-  disabledIdList,
+  value,
+  onChange,
+  orgaoId,
+  formacaoList = [],
+  removedIdList = [],
 }: Readonly<ProfissionalProps>) {
-  formacaoList ??= ["doutorado", "mestre", "superior", "medio"];
-  onChange ??= () => {};
-  label ??= "Profissional";
+  const [optionList, setOptionList] = useState<ProfissionalResponse[]>([]);
+  useEffect(() => {
+    let profissionalList = profissionalListMock.filter(
+      (o) => !removedIdList.includes(o.id)
+    );
+    profissionalList = profissionalList.filter((profissional) => {
+      return profissional.vinculo?.orgaoId === Number.parseInt(orgaoId!);
+    });
+    if (formacaoList.length > 0) {
+      profissionalList = profissionalList.filter((profissional) =>
+        formacaoList.includes(profissional.formacao)
+      );
+    }
+    setOptionList(profissionalList);
+  }, [removedIdList, orgaoId]);
+
   return (
-    <label>
-      <span>{label}: </span>
-      <select onChange={(e) => onChange(Number.parseInt(e.target.value))}>
-        <option value="" key="default">
-          Selecione...
-        </option>
-        {profissionalListMock
-          .filter((p) => !disabledIdList?.includes(p.id))
-          .filter((p) => formacaoList.includes(p.formacao))
-          .map((profissional) => (
-            <option key={profissional.id} value={profissional.id}>
-              {profissional.nome} - {profissional.formacao}
-            </option>
-          ))}
-      </select>
-    </label>
+    <Select<number>
+      label={label ?? "Profissional"}
+      optionList={optionList.map((e) => ({
+        key: e.id,
+        value: e.nome,
+      }))}
+      value={value}
+      disabled={optionList.length === 0}
+      onChange={(e) => onChange?.(e)}
+    />
   );
 }

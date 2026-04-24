@@ -20,6 +20,7 @@ export function OficinaLista({
           <th>Nome</th>
           <th>Data</th>
           <th title="Carga horária">Horas</th>
+          {acaoList && <th className="actions"></th>}
         </tr>
       </thead>
       <tbody>

@@ -3,8 +3,9 @@ import type { Cidade, Estado } from "../../common/interface/grupo";
 import type { OrgaoResponse } from "../../common/interface/orgao";
 import { makeOrgaoService } from "../../service/orgao.service";
 import { makeEnderecoService } from "../../service/endereco.service";
+import type { UUID } from "../../common/function/makeUuid";
 
-type OrgaoDetalharParams = { orgaoId?: number };
+type OrgaoDetalharParams = { orgaoId?: UUID };
 
 const orgaoService = makeOrgaoService();
 const enderecoService = makeEnderecoService();
@@ -22,12 +23,12 @@ export default function OrgaoDetalhar({
 
   useEffect(() => {
     enderecoService
-      .listarCidade({ ibge: orgao?.cidadeIbge })
+      .listarCidade({ estadoIbge: orgao?.cidadeIbge })
       .then((cl) => setCidade(cl?.[0]));
   }, [orgao]);
   useEffect(() => {
     enderecoService
-      .listarEstado({ ibge: cidade?.ufIbge })
+      .listarEstado({ estadoIbge: cidade?.ufIbge })
       .then((el) => setEstado(el?.[0]));
   }, [cidade]);
 

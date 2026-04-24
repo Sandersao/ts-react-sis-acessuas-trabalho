@@ -1,6 +1,21 @@
+import type { UUID } from "../function/makeUuid"
+
+type OrgaoCategoria = 'cras' | 'ong'
+
 export interface OrgaoResponse {
-    id: string
+    id: UUID
     nome: string
+    cidadeIbge: number
+    categoria: OrgaoCategoria
+}
+
+export interface OrgaoGrupoCadastrarRequest {
+    id?: UUID
+}
+
+export interface OrgaoCadastrarRequest {
+    id: UUID
+    nome?: string
     cidadeIbge?: string
-    categoria?: 'cras' | 'ong'
+    categoria?: OrgaoCategoria
 }

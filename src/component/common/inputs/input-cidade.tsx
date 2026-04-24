@@ -1,41 +1,25 @@
-import type { FormEvent } from "react";
 import { useCidadeList } from "../../../hooks/use-cidade-list";
+import { Select, type SelectCustomEvent } from "./raw/select";
 
 type InputCidadeParams = {
-  estadoIbgeId?: string;
-  onInput?: (e: FormEvent<HTMLSelectElement>) => void;
-  value?: string;
+  onChange?: (e: SelectCustomEvent<number>) => void;
+  value?: number;
+  estadoIbgeId?: number;
 };
 
 export default function InputCidade({
-  estadoIbgeId,
-  onInput,
+  onChange,
   value,
+  estadoIbgeId,
 }: Readonly<InputCidadeParams>) {
   const { list: optionList } = useCidadeList({ estadoIbgeId });
   return (
-    <label>
-      <span>Cidade: </span>
-      <select
-        onInput={(e) => onInput?.(e)}
-        defaultValue={value}
-      >
-        {optionList.length === 0 && (
-          <option key="default" value="">
-            Selecione o estado
-          </option>
-        )}
-        {optionList.length > 0 && (
-          <option key="default" value="">
-            Selecione
-          </option>
-        )}
-        {optionList.map((cidade) => (
-          <option key={cidade.ibge} value={cidade.ibge}>
-            {cidade.nome}
-          </option>
-        ))}
-      </select>
-    </label>
+    <Select
+      label={optionList.length === 0 ? "Selecione o estado" : "Cidade"}
+      optionList={optionList.map((e) => ({ key: e.ibge, value: e.nome }))}
+      value={value}
+      onChange={(e) => onChange?.(e)}
+      disabled={optionList.length === 0}
+    />
   );
 }

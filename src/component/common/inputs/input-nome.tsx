@@ -1,13 +1,12 @@
-import type { FormEvent } from "react"
+import { Text, type TextCustomEvent } from "./raw/text";
 
 type InputNomeProps = {
-    onInput?: (e: FormEvent<HTMLInputElement>) => void,
+    onChange?: (e: TextCustomEvent) => void,
     value?: string
 }
 
-export function InputNome({onInput, value}: Readonly<InputNomeProps>){
-    return <label>
-        <span>Nome: </span>
-        <input type="text" name="nome" onInput={(e) => onInput?.(e)} value={value}/>
-      </label>
+export function InputNome({onChange, value}: Readonly<InputNomeProps>){
+    return <Text label="Nome" value={value} onChange={(e) => {
+        onChange?.(e)
+    }} />;
 }

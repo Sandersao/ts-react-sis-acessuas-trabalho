@@ -5,7 +5,7 @@ import { Cache } from "../common/util/cache";
 
 const cache = new Cache<Cidade[]>()
 
-type useCidadeProps = { estadoIbgeId?: string };
+type useCidadeProps = { estadoIbgeId?: number };
 
 export function useCidadeList({ estadoIbgeId }: useCidadeProps) {
   const service = useMemo(() => makeEnderecoService(), []);
@@ -22,10 +22,8 @@ export function useCidadeList({ estadoIbgeId }: useCidadeProps) {
     }
 
     service
-      .listarCidade({ ibge: estadoIbgeId })
+      .listarCidade({ estadoIbge: estadoIbgeId })
       .then((response) => {
-        console.log(response);
-        
         cache.setData(response, estadoIbgeId)
         setList(response)
       })

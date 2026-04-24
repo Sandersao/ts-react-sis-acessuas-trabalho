@@ -1,12 +1,14 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type {
   GrupoListarRequest,
   GrupoResponse,
 } from "../../common/interface/grupo";
 import GrupoPesquisa from "../../component/grupo/grupo-pesquisa";
 import GrupoLista from "../../component/grupo/grupo-lista";
-import { grupoListMock } from "../../volatile/mock/grupo";
 import BtnGoToGrupoCriar from "../../component/common/navegacao/btn-go-to-grupo-criar";
+import { makeGrupoService } from "../../service/grupo.service";
+
+const grupoService = makeGrupoService()
 
 function GrupoPesquisaScreen() {
   const [pesquisaRequest, setPesquisaRequest] = useState<GrupoListarRequest>(
@@ -14,17 +16,17 @@ function GrupoPesquisaScreen() {
   );
   const [grupoList, setGrupoList] = useState<GrupoResponse[]>([]);
 
-  useEffect(() => setGrupoList(grupoListMock), []);
-  useEffect(() => setGrupoList(grupoListMock), [pesquisaRequest]);
-
   return (
     <>
       <GrupoPesquisa
         request={pesquisaRequest}
         setRequest={setPesquisaRequest}
+        onSubmit={() => {
+          grupoService.listar().then((grupoList) => setGrupoList(grupoList))
+        }}
       />
       <BtnGoToGrupoCriar />
-      <GrupoLista grupoList={grupoList} />
+      <GrupoLista grupoList={grupoList} emptyLabel="Pesquise para listar os grupos" />
     </>
   );
 }

@@ -1,21 +1,21 @@
-import type { JSX } from "react"
-import { grupoEstagioList } from "../../../volatile/mock/grupo"
+import { grupoEstagioList } from "../../../volatile/mock/grupo";
+import { Select, type SelectCustomEvent } from "./raw/select";
 
-function gerarOptionGrupoEstagio() {
-    return [{ id: '', nome: 'Selecione' }, ...grupoEstagioList]
-        .map((grupoEstagio, i) => <option key={i} value={grupoEstagio.id}>{grupoEstagio.nome}</option>)
-}
+type EstagioProps = {
+  label?: string;
+  value?: string;
+  onChange?: (e: SelectCustomEvent) => void;
+};
 
-type EstagioProps = { onChange?: (estadoIbge: number) => void }
-
-export default function InputEstagio({ onChange }: EstagioProps) {
-    const grupoEstagioOptionList: JSX.Element[] = gerarOptionGrupoEstagio()
-    return (
-        <label>
-            Estagio da grupo:
-            <select onChange={(e) => onChange ? onChange(parseInt(e.target.value)) : null}>
-                {grupoEstagioOptionList}
-            </select>
-        </label>
-    )
+export default function InputEstagio({ label, value, onChange }: EstagioProps) {
+  const optionList = grupoEstagioList;
+  return (
+    <Select
+      label={label ?? "Status do grupo"}
+      optionList={optionList.map(o => ({key: o.id.toString(), value: o.nome}))}
+      value={value}
+      disabled={optionList.length === 0}
+      onChange={(e) => onChange?.(e)}
+    />
+  );
 }

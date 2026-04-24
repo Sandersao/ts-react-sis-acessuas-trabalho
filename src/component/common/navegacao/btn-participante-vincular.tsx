@@ -20,6 +20,7 @@ export default function BtnParticipanteVincular({
           return [...(participanteList ?? []), participante];
         })
       }
+      className="button-primary"
     >
       Vincular
     </button>

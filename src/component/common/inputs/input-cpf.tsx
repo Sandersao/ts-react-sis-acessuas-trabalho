@@ -1,13 +1,10 @@
-import type { FormEvent } from "react"
+import { Text, type TextCustomEvent } from "./raw/text"
 
 type InputCpfProps = {
-    onInput?: (e: FormEvent<HTMLInputElement>) => void,
+    onChange?: (e: TextCustomEvent) => void,
     value?: string
 }
 
-export function InputCpf({onInput, value}: Readonly<InputCpfProps>){
-    return <label>
-        <span>CPF: </span>
-        <input type="text" name="cpf" onInput={(e) => onInput?.(e)} value={value}/>
-      </label>
+export function InputCpf({onChange, value}: Readonly<InputCpfProps>){
+    return <Text label="CPF" onChange={(e) => onChange?.(e)} value={value} />
 }

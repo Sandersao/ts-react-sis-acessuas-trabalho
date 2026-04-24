@@ -4,36 +4,41 @@ import BtnGoToGrupoListar from "./navegacao/btn-go-to-grupo-listar";
 import BtnGoToParticipanteListar from "./navegacao/btn-go-to-participante-listar";
 import { BtnGoToPrincipal } from "./navegacao/btn-go-to-principal";
 import { BtnGoToSair } from "./navegacao/btn-go-to-sair";
+import { useState } from "react";
+import { BtnLogo } from "./navegacao/btn-logo";
 
 const rotasSemMenu = new Set()
 rotasSemMenu.add('/sair')
 
 function Menu() {
+    const [menuUsuarioAtivo, setMenuUsuarioAtivo]= useState<boolean>(false)
+
     const location = useLocation()
     if(rotasSemMenu.has(location.pathname)){
         return <></>
     }
 
-    return <>
+    return <div className="menu">
         <ul>
-            <li><BtnGoToPrincipal/></li>
+            <li><BtnLogo/></li>
         </ul>
-        <ul>
+        <ul className="container">
+            <li><BtnGoToPrincipal/></li>
             <li><BtnGoToGrupoListar /></li>
             <li><BtnGoToParticipanteListar /></li>
             <li><BtnGoToDashboard /></li>
         </ul>
         <ul>
-            <li>
-                <span className="img-usuario">Imagem usuario</span>
-                <ul>
+            <li className="dropdown">
+                <button onClick={() => setMenuUsuarioAtivo(ua => !ua)}>Imagem usuario</button>
+                <ul className={['dropdown-menu', (menuUsuarioAtivo ? 'active' : undefined)].join(' ')}>
                     <li>Nome usuário</li>
                     <li>Cargo usuário</li>
                     <li><BtnGoToSair/></li>
                 </ul>
             </li>
         </ul>
-    </>
+    </div>
 }
 
 export default Menu

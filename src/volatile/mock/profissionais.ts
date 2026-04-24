@@ -2,6 +2,7 @@ import { makeRange } from "../../common/function/make-range";
 import type {
   ProfissionalResponse,
   ProfissionalResponseFromacao,
+  ProfissionalResponseVinculoTipo,
 } from "../../common/interface/profissional";
 
 type generateProfissionalProps = {
@@ -15,10 +16,27 @@ function generateProfissional({
   nome,
   formacao,
 }: generateProfissionalProps): ProfissionalResponse {
+  const vinculoTipo = ((): ProfissionalResponseVinculoTipo =>{
+    const random = Math.random() * 3;
+    if(random <= 1){
+      return 'medio';
+    }
+
+    if(random <= 2){
+      return 'superior';
+    }
+
+    return 'coordenador';
+  })()
   return {
     id: id,
     nome: nome,
     formacao: formacao,
+    vinculo: {
+      orgaoId: Number.parseInt((id/5).toFixed(0)),
+      profissionalId: id,
+      vinculoTipo: vinculoTipo
+    }
   };
 }
 

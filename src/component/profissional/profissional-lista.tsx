@@ -1,13 +1,19 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { GrupoResponse } from "../../common/interface/grupo";
 import type { ProfissionalResponse } from "../../common/interface/profissional";
 import { makeProfissionalService } from "../../service/profissional.service";
 
-type ProfissionalListaProps = { grupo?: GrupoResponse };
+type ProfissionalListaProps = {
+  grupo?: GrupoResponse;
+  acaoList?: (p: ProfissionalResponse) => ReactNode;
+};
 
 const profissionalService = makeProfissionalService();
 
-function ProfissionalLista({ grupo }: Readonly<ProfissionalListaProps>) {
+function ProfissionalLista({
+  grupo,
+  acaoList,
+}: Readonly<ProfissionalListaProps>) {
   const [profissionalList, setProfissionalList] = useState<
     ProfissionalResponse[]
   >([]);
@@ -44,16 +50,22 @@ function ProfissionalLista({ grupo }: Readonly<ProfissionalListaProps>) {
           <th>Nome</th>
           <th>Formação</th>
           <th>Vinculo</th>
+          {acaoList && <th className="actions"></th>}
         </tr>
       </thead>
       <tbody>
-        {profissionalList.map((profissional) => (
+        {profissionalList.length === 0 && (
+          <tr>
+            <td colSpan={4}>Sem profissionais a listar</td>
+          </tr>
+        )}
+        {profissionalList.length >0 && profissionalList.map((profissional) => (
           <tr key={profissional.id}>
             <td>{profissional.id}</td>
             <td>{profissional.nome}</td>
             <td>{profissional.formacao}</td>
-            <td>{profissional.vinculo}</td>
-            <td>{/* Acho que essa tabela não contará com ações */}</td>
+            <td>{profissional.vinculo?.vinculoTipo}</td>
+            {acaoList && <th className="actions">{acaoList?.(profissional)}</th>}
           </tr>
         ))}
       </tbody>

@@ -1,0 +1,64 @@
+.menu{
+    text-transform: uppercase;
+    display: flex;
+    color: var(--texto-light);
+    background-color: var(--bg-principal);
+}
+
+.menu ul{
+    padding: 0px;
+    margin: 0px;
+    list-style: none;
+    display: flex;
+}
+
+.menu li{
+    padding: .5em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-items: stretch;
+}
+
+.menu .logo{
+    font-size: 3em;
+}
+
+.menu a, .menu button{
+    text-decoration: unset;
+    color: unset;
+    border: unset;
+    background-color: unset;
+    font-family: unset;
+    font-size: 1em;
+    padding: 0px;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    cursor: pointer;
+    text-transform: uppercase;
+        margin: 0px;
+}
+
+.menu>.container{
+    flex: 1;
+}
+
+.menu .dropdown{
+    position: relative;
+    display: flex;
+    align-items: stretch;
+}
+
+.menu ul.dropdown-menu{
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    flex-flow: column;
+    top: 100%;
+}
+
+.menu ul.dropdown-menu.active{
+    opacity: 1;
+    pointer-events: all;
+}

@@ -18,12 +18,13 @@ function ParticipanteLista({
           <th>#</th>
           <th>Nome</th>
           <th>Nascimento</th>
+          {acaoList && <th className="actions"></th>}
         </tr>
       </thead>
       <tbody>
         {participanteList.length === 0 && (
           <tr>
-            <td colSpan={3}>Sem participantes a listar</td>
+            <td colSpan={4}>Sem participantes a listar</td>
           </tr>
         )}
         {participanteList.length > 0 &&

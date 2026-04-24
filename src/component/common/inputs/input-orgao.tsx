@@ -1,62 +1,46 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import { orgaoListMock } from "../../../volatile/mock/orgao";
 import type { OrgaoResponse } from "../../../common/interface/orgao";
+import { Select, type SelectCustomEvent } from "./raw/select";
+import type { UUID } from "../../../common/function/makeUuid";
+import type { GrupoCadastrarRequest } from "../../../common/interface/grupo";
 
 type InputOrgaoParams = {
-  cidadeIbgeId?: string;
-  onChange?: (cidadeIbge: number) => void;
   label?: string;
-  default?: number;
-  disabled?: boolean;
+  value?: UUID;
   removidosIdList?: (string | undefined)[];
-  onInput?: (e: FormEvent<HTMLSelectElement>) => void;
-  value?: string;
+  disabled?: boolean;
+  onChange?: (e: SelectCustomEvent<UUID>) => void;
+  grupo: GrupoCadastrarRequest;
 };
 
 export default function InputOrgao({
-  cidadeIbgeId,
-  onChange,
   label,
-  disabled,
-  removidosIdList,
   value,
+  removidosIdList,
+  disabled,
+  onChange,
+  grupo,
 }: Readonly<InputOrgaoParams>) {
-  const [orgaoOptionList, setOrgaoOptionList] = useState<OrgaoResponse[]>([]);
-  useEffect(
-    () =>
-      setOrgaoOptionList(
-        orgaoListMock
-          .filter((o) => !(removidosIdList ?? []).includes(o.id))
-          .filter((orgao) => orgao.cidadeIbge === cidadeIbgeId)
-      ),
-    [cidadeIbgeId]
-  );
+  const [optionList, setOptionList] = useState<OrgaoResponse[]>([]);
+  useEffect(() => {
+    setOptionList(
+      orgaoListMock
+        .filter((o) =>
+          removidosIdList === undefined
+            ? true
+            : !removidosIdList?.includes(o.id)
+        )
+        .filter((o) => o.cidadeIbge === grupo.cidadeIbge)
+    );
+  }, [grupo.cidadeIbge, grupo.estadoIbge, grupo.modoExecucao, grupo.cras, grupo.orgaoExeucao]);
   return (
-    <label>
-      <span>{label ?? "Orgão"}: </span>
-      <select
-        onChange={(e) => onChange?.(Number.parseInt(e.target.value))}
-        disabled={disabled ?? false}
-        defaultValue={value}
-      >
-        {orgaoOptionList.length === 0 && (
-          <option value="" key="default">
-            Selecione a cidade
-          </option>
-        )}
-
-        {orgaoOptionList.length > 0 && (
-          <option value="" key="defalt">
-            Selecione
-          </option>
-        )}
-
-        {orgaoOptionList.map((orgao) => (
-          <option key={orgao.id} value={orgao.id}>
-            {orgao.nome}
-          </option>
-        ))}
-      </select>
-    </label>
+    <Select<UUID>
+      label={optionList.length === 0 ? "Selecione a cidade" : label ?? "Orgão"}
+      optionList={optionList.map((e) => ({ key: e.id, value: e.nome }))}
+      value={value}
+      disabled={optionList.length === 0 || disabled}
+      onChange={(e) => onChange?.(e)}
+    />
   );
 }

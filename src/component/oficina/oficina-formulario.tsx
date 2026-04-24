@@ -6,15 +6,16 @@ import {
 import { InputNome } from "../common/inputs/input-nome";
 import { InputArgumento } from "../common/inputs/input-argumento";
 import { mapperOficinaFormRequestToOficinaResponse } from "../../common/mapper/mapper.oficina-form-request-to-oficina-response";
+import { DateField } from "../common/inputs/raw/date";
+import { IntegerField } from "../common/inputs/raw/integer";
 
 type OficinaFormularioProps = {
   id?: string;
   grupoId?: string;
   setOficinaList: React.Dispatch<React.SetStateAction<OficinaResponse[]>>;
-  endEvent?: () => void
+  endEvent?: () => void;
 };
 
-/** @todo Avaliar a possibilidade de incubir o backend de fazer a criação dos dados de oficina */
 export function OficinaFormulario({
   grupoId,
   setOficinaList,
@@ -26,44 +27,25 @@ export function OficinaFormulario({
   return (
     <form onSubmit={(e) => e.preventDefault()}>
       <InputNome
-        onInput={(e) =>
+        onChange={(e) =>
           setOficinaForm({
             ...oficinaForm,
-            nome: (e.target as HTMLInputElement).value,
+            nome: e.target.value,
           })
         }
       />
-      <br />
-      <label>
-        <span>Data</span>
-        <input
-          type="date"
-          onInput={(e) =>
-            setOficinaForm({
-              ...oficinaForm,
-              realizacaoData: new Date((e.target as HTMLDataElement).value),
-            })
-          }
-        />
-      </label>
-      <br />
-      <label>
-        <span>Carga horária</span>
-        <input
-          type="number"
-          onInput={(e) =>
-            setOficinaForm({
-              ...oficinaForm,
-              cargaHoraria: Number.parseInt(
-                (e.target as HTMLInputElement).value
-              ),
-            })
-          }
-        />
-      </label>
-      <br />
+      <DateField
+        label="Data"
+        onChange={(e) => {
+          setOficinaForm({
+            ...oficinaForm,
+            realizacaoData: e.target.value,
+          });
+        }}
+      />
+      <IntegerField label="Carga Horária"/>
       <InputArgumento oficina={oficinaForm} setOficinaForm={setOficinaForm} />
-      <button
+      <button className="button-primary"
         onClick={() => {
           if (!oficinaForm) {
             return;
@@ -72,9 +54,7 @@ export function OficinaFormulario({
           setOficinaList((ol) => {
             return [
               ...ol,
-              mapperOficinaFormRequestToOficinaResponse(
-                oficinaForm
-              ),
+              mapperOficinaFormRequestToOficinaResponse(oficinaForm),
             ];
           });
           endEvent?.();

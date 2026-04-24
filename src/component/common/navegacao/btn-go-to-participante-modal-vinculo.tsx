@@ -3,5 +3,5 @@ type BtnGoToParticipanteModalVinculoProps = {
 }
 
 export default function BtnGoToParticipanteModalVinculo({onClick} : Readonly<BtnGoToParticipanteModalVinculoProps>) {
-    return <button onClick={() => onClick?.()}>Vincular</button>
+    return <button onClick={() => onClick?.()} className="button-secondary">Vincular</button>
 }

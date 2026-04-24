@@ -1,13 +1,10 @@
-import type { FormEvent } from "react"
+import { Text, type TextCustomEvent } from "./raw/text"
 
 type InputPisNisProps = {
-    onInput?: (e: FormEvent<HTMLInputElement>) => void,
+    onChange?: (e: TextCustomEvent) => void,
     value?: string
 }
 
-export function InputPisNis({onInput, value}: Readonly<InputPisNisProps>){
-    return <label>
-        <span>PIS/NIS: </span>
-        <input type="text" name="pisNis" onInput={(e) => onInput?.(e)} value={value}/>
-      </label>
+export function InputPisNis({onChange, value}: Readonly<InputPisNisProps>){
+    return <Text label="PIS/NIS" onChange={e => onChange?.(e)} value={value}/>
 }

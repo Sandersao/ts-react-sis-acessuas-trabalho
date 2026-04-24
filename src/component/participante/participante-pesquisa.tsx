@@ -12,7 +12,6 @@ type ParticipantePesquisaProps = {
 
 const participanteService = makeParticipanteService();
 
-/** @todo Avaliar a possibilidade de incubir o backend de fazer a criação dos dados de vnculo de participante */
 export function ParticipantePesquisa({
   onPesquisar,
   setParticipanteList,
@@ -39,17 +38,17 @@ export function ParticipantePesquisa({
     >
       <InputNome
         value={nome}
-        onInput={(e) => setNome((e.target as HTMLInputElement).value)}
+        onChange={(e) => setNome(e.target.value)}
       />
       <InputCpf
         value={cpf}
-        onInput={(e) => setCpf((e.target as HTMLInputElement).value)}
+        onChange={(e) => setCpf(e.target.value)}
       />
       <InputPisNis
         value={pisNis}
-        onInput={(e) => setPisNis((e.target as HTMLInputElement).value)}
+        onChange={(e) => setPisNis(e.target.value)}
       />
-      <button onClick={() => onPesquisar?.()}>Pesquisar</button>
+      <button onClick={() => onPesquisar?.()} className="button-secondary">Pesquisar</button>
     </form>
   );
 }

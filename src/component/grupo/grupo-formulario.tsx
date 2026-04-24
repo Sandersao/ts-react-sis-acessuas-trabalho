@@ -1,8 +1,4 @@
-import { useState } from "react";
-import type {
-  GrupoCadastrarRequest,
-  GrupoListarRequest,
-} from "../../common/interface/grupo";
+import type { GrupoCadastrarRequest } from "../../common/interface/grupo";
 import InputCidade from "../common/inputs/input-cidade";
 import InputEstado from "../common/inputs/input-estado";
 import InputOrgao from "../common/inputs/input-orgao";
@@ -11,14 +7,8 @@ import { InputVigencia } from "../common/inputs/input-vigencia";
 import { InputNome } from "../common/inputs/input-nome";
 import { InputTipoExecucao } from "../common/inputs/input-tipo-execucao";
 
-interface CorpoTecnicoRequest {
-  coordenadorId?: number;
-  tecnicoSuperiorId?: number;
-  tecnicoMedioId?: number;
-}
-
 type GrupoFormularioProps = {
-  grupo?: GrupoCadastrarRequest;
+  grupo: GrupoCadastrarRequest;
   setGrupo: React.Dispatch<React.SetStateAction<GrupoCadastrarRequest>>;
 };
 
@@ -26,151 +16,132 @@ export function GrupoFormulario({
   grupo,
   setGrupo,
 }: Readonly<GrupoFormularioProps>) {
-  const [crasFiltroRequest, setCrasFiltroRequest] =
-    useState<GrupoListarRequest>({});
-  const [corpoTecnicoRequest, setCorpoTecnicoRequest] =
-    useState<CorpoTecnicoRequest>();
   return (
-    <form action="">
+    <form className="grid-4">
       <InputVigencia
-        onInput={(e) => {
+        value={grupo.vigenciaId}
+        onChange={(e) => {
           setGrupo((g) => ({
             ...g,
-            vigenciaId: (e.target as HTMLSelectElement).value,
+            vigenciaId: e.target.value,
           }));
         }}
       />
-      <br />
       <InputNome
-        onInput={(e) => {
+        onChange={(e) => {
           setGrupo((g) => ({
             ...g,
-            nome: (e.target as HTMLSelectElement).value,
+            nome: e.target.value,
           }));
         }}
       />
-      <br />
       <InputEstado
-        onInput={(e) => {
-          const estadoIbgeId = (e.target as HTMLSelectElement).value;
+        onChange={(e) => {
           setGrupo((g) => ({
             ...g,
-            estado: estadoIbgeId,
-          }));
-
-          setCrasFiltroRequest((f) => ({
-            ...f,
-            estadoIdIbge: estadoIbgeId,
+            estadoIbge: e.target.value,
+            cidadeIbge: undefined,
           }));
         }}
       />
-      <br />
       <InputCidade
-        onInput={(e) => {
-          const cidadeIdIbge = (e.target as HTMLSelectElement).value;
+        onChange={(e) => {
           setGrupo((g) => ({
             ...g,
-            nome: cidadeIdIbge,
-          }));
-          setCrasFiltroRequest((f) => ({
-            ...f,
-            cidadeIdIbge: cidadeIdIbge,
+            cidadeIbge: e.target.value,
           }));
         }}
-        estadoIbgeId={crasFiltroRequest.estadoIdIbge}
+        estadoIbgeId={grupo?.estadoIbge}
       />
-      <br />
       <InputOrgao
         label="Cras"
-        onInput={(e) => {
-          const orgaoId = (e.target as HTMLSelectElement).value;
+        onChange={(e) => {
           setGrupo((g) => ({
             ...g,
-            nome: orgaoId,
+            cras: { id: e.target.value },
           }));
-          setCrasFiltroRequest((f) => ({ ...f, orgaoId: orgaoId }));
         }}
-        cidadeIbgeId={crasFiltroRequest.cidadeIdIbge}
+        removidosIdList={
+          grupo.modoExecucao.tipo === "indireta" ? [grupo.orgaoExeucao?.id] : []
+        }
+        grupo={grupo}
       />
-      <br />
       <InputProfissional
         label="Coordenador"
-        onInput={(e) => {
+        onChange={(e) => {
           setGrupo((g) => ({
             ...g,
-            nome: (e.target as HTMLSelectElement).value,
+            coordenadorId: e.target.value,
           }));
         }}
-        value={grupo?.coordenadorId}
-        disabledIdList={[
-          corpoTecnicoRequest?.tecnicoMedioId,
-          corpoTecnicoRequest?.tecnicoSuperiorId,
+        value={grupo.coordenadorId}
+        removedIdList={[
+          grupo.tecnicoNivelMedioId,
+          grupo.tecnicoNivelSuperiorId,
         ]}
-        onChange={(id) => {
-          setCorpoTecnicoRequest((r) => ({ ...r, coordenadorId: id }));
-        }}
+        orgaoId={grupo.cras?.id}
       />
-      <br />
       <InputProfissional
         label="Técnico de Nível Superior"
-        onInput={(e) => {
+        onChange={(e) => {
           setGrupo((g) => ({
             ...g,
-            nome: (e.target as HTMLSelectElement).value,
+            tecnicoNivelSuperiorId: e.target.value,
           }));
         }}
-        value={grupo?.tecnicoNivelSuperiorId}
-        disabledIdList={[
-          corpoTecnicoRequest?.tecnicoMedioId,
-          corpoTecnicoRequest?.coordenadorId,
-        ]}
-        onChange={(id) => {
-          setCorpoTecnicoRequest((r) => ({ ...r, tecnicoSuperiorId: id }));
-        }}
+        value={grupo.tecnicoNivelSuperiorId}
+        removedIdList={[grupo.tecnicoNivelMedioId, grupo.coordenadorId]}
+        orgaoId={grupo.cras?.id}
       />
-      <br />
       <InputProfissional
         label="Técnico de Nível Médio"
-        onInput={(e) => {
+        onChange={(e) => {
           setGrupo((g) => ({
             ...g,
-            nome: (e.target as HTMLSelectElement).value,
+            tecnicoNivelMedioId: e.target.value,
           }));
         }}
-        value={grupo?.tecnicoNivelMedioId}
-        disabledIdList={[
-          corpoTecnicoRequest?.tecnicoSuperiorId,
-          corpoTecnicoRequest?.coordenadorId,
-        ]}
-        onChange={(id) => {
-          setCorpoTecnicoRequest((r) => ({ ...r, tecnicoMedioId: id }));
-        }}
+        value={grupo.tecnicoNivelMedioId}
+        removedIdList={[grupo.tecnicoNivelSuperiorId, grupo.coordenadorId]}
+        orgaoId={grupo.cras?.id}
       />
-      <br />
       <InputTipoExecucao
-        onInput={(e) => {
+        onChange={(e) => {
           setGrupo((g) => ({
             ...g,
-            nome: (e.target as HTMLSelectElement).value,
+            modoExecucao: {
+              tipo: e.target.value,
+            },
+            orgaoExeucao: {
+              id: e.target.value === "direta" ? grupo.cras?.id : undefined,
+            },
           }));
         }}
-        value={grupo?.modoExecucao}
+        value={grupo.modoExecucao.tipo}
       />
-      <br />
       <InputOrgao
         label="Local da execução"
-        onInput={(e) => {
-          const orgaoId = (e.target as HTMLSelectElement).value;
+        disabled={grupo.modoExecucao.tipo === "direta"}
+        onChange={(e) => {
+          if (grupo.modoExecucao.tipo === "direta") {
+            setGrupo((g) => ({
+              ...g,
+              orgaoExeucao: { id: undefined },
+            }));
+            return;
+          }
           setGrupo((g) => ({
             ...g,
-            nome: orgaoId,
+            orgaoExeucao: { id: e.target.value },
           }));
-          setCrasFiltroRequest({ ...crasFiltroRequest, orgaoId: orgaoId });
         }}
-        cidadeIbgeId={crasFiltroRequest.cidadeIdIbge}
-        disabled={grupo?.modoExecucao === "direta"}
-        removidosIdList={[crasFiltroRequest?.orgaoId]}
-        value={crasFiltroRequest?.orgaoId}
+        grupo={grupo}
+        removidosIdList={
+          grupo.modoExecucao.tipo === "indireta" ? [grupo.cras?.id] : []
+        }
+        value={
+          grupo.modoExecucao.tipo === "direta" ? grupo.cras?.id : undefined
+        }
       />
     </form>
   );

@@ -1,23 +1,25 @@
-import type { FormEvent } from "react";
-
-export type GrupoModoExecucao = "direta" | "indireta";
+import type { GrupoModoExecucaoTipo } from "../../../common/interface/grupo-modo-execucao";
+import { Select, type SelectCustomEvent } from "./raw/select";
 
 type InputTipoExecucaoProps = {
-  value?: GrupoModoExecucao;
-  onInput?: (e: FormEvent<HTMLSelectElement>) => void;
+  value?: GrupoModoExecucaoTipo;
+  onChange?: (e: SelectCustomEvent<GrupoModoExecucaoTipo>) => void;
 };
 
 export function InputTipoExecucao({
-  onInput,
+  onChange,
   value,
 }: Readonly<InputTipoExecucaoProps>) {
   return (
-    <label>
-      <span>Tipo Execução: </span>
-      <select onInput={(e) => onInput?.(e)} defaultValue={value}>
-        <option value="direta">Direta</option>
-        <option value="indireta">Indireta</option>
-      </select>
-    </label>
+    <Select<GrupoModoExecucaoTipo>
+      label={"Tipo de execução"}
+      optionList={[
+        { key: "direta", value: "Direta" },
+        { key: "indireta", value: "Indireta" },
+      ]}
+      value={value}
+      onChange={(e) => onChange?.(e)}
+      withoutEmptyOption={true}
+    />
   );
 }

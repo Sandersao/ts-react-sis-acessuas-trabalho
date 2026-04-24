@@ -1,4 +1,6 @@
 import type { UUID } from "../function/makeUuid"
+import type { GrupoModoExecucao } from "./grupo-modo-execucao"
+import type { OrgaoGrupoCadastrarRequest } from "./orgao"
 
 export interface VigenciaResponse {
     id: UUID,
@@ -33,18 +35,20 @@ export interface GrupoCadastrarRequest {
     id?: UUID
     nome?: string
     vigenciaId?: UUID
-    coordenadorId?: UUID
-    tecnicoNivelSuperiorId?: UUID
-    tecnicoNivelMedioId?: UUID
-    modoExecucaoId?: UUID
-    crasId?: UUID
-    orgaoExeucaoId?: UUID
+    coordenadorId?: number
+    tecnicoNivelSuperiorId?: number
+    tecnicoNivelMedioId?: number
+    modoExecucao: GrupoModoExecucao
+    estadoIbge?: number
+    cidadeIbge?: number
+    cras?: OrgaoGrupoCadastrarRequest
+    orgaoExeucao?: OrgaoGrupoCadastrarRequest
 }
 
 
 export interface GrupoListarRequest {
-    estadoIdIbge?: string,
-    cidadeIdIbge?: string,
+    estadoIdIbge?: number,
+    cidadeIdIbge?: number,
     orgaoId?: UUID
     estagioId?: UUID
 }
@@ -54,12 +58,12 @@ export interface GrupoDetalharRequest {
 }
 
 export interface Estado {
-    ibge: string
+    ibge: number
     nome: string
 }
 
 export interface Cidade {
-    ibge: string
+    ibge: number
     nome: string
-    ufIbge?: string
+    ufIbge?: number
 }

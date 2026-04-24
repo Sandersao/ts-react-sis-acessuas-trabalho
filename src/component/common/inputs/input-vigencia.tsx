@@ -1,18 +1,19 @@
-import type { FormEvent } from "react";
+import type { UUID } from "../../../common/function/makeUuid";
+import { Select, type SelectCustomEvent } from "./raw/select";
 
 type InputVigenciaPros = {
-  value?: string
-  onInput?: (e: FormEvent<HTMLSelectElement>) => void
+  value?: UUID
+  onChange?: (e: SelectCustomEvent<UUID>) => void
 }
 
-export function InputVigencia({onInput, value}: Readonly<InputVigenciaPros>) {
-  return (
-    <label>
-      <span>Vigência: </span>
-      <select onInput={(e) => onInput?.(e)} defaultValue={value}>
-        <option value="">Selecione</option>
-        <option value="1">Vigência X</option>
-      </select>
-    </label>
-  );
+export function InputVigencia({onChange, value}: Readonly<InputVigenciaPros>) {
+  const optionList = [{key: '1' as UUID, value: 'Vigência X'}]
+  return <Select<UUID>
+        label={"Vigência"}
+        optionList={optionList}
+        value={value}
+        onChange={(e) => {
+          onChange?.(e)
+        }}
+      />
 }

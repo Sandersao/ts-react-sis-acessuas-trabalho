@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import type { GrupoResponse } from "../../common/interface/grupo";
 import { makeGrupoService } from "../../service/grupo.service";
+import type { UUID } from "../../common/function/makeUuid";
 
-type GrupoDetalharParams = { grupo?: GrupoResponse; grupoId?: number };
+type GrupoDetalharParams = { grupo?: GrupoResponse; grupoId?: UUID };
 
 const grupoService = makeGrupoService();
 

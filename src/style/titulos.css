@@ -1,0 +1,27 @@
+.titulo {
+    text-transform: uppercase;
+    color: #2e7d32;
+    background: white;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+    width: calc(100% - 1em);
+    margin: .5em;
+}
+
+h1.titulo {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    margin-top: 46px;
+    color: #1b5e20;
+}
+
+h2.titulo{
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    margin-top: 34.5px;
+    color: #2e7d32;
+}

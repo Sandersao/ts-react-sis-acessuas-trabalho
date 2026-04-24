@@ -16,7 +16,7 @@ export default function BtnParticipanteDesvincular({
         setParticipanteList((participanteList) =>
           participanteList.filter((p) => p.id !== participante.id)
         )
-      }
+      } className="button-secondary"
     >
       Desvincular
     </button>

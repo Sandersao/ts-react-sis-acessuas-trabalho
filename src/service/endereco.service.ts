@@ -1,22 +1,23 @@
 import { cidadeListMock, estadoListMock } from "../volatile/mock/localizacao";
 
-type FiltroIBGE = { ibge?: string };
+type FiltroIBGE = { estadoIbge?: number };
 
 class EnderecoService {
-  async listarEstado({ ibge }: FiltroIBGE = {}) {
+  async listarEstado({ estadoIbge }: FiltroIBGE = {}) {
     let estadoList = [...(estadoListMock ?? [])];
-    if (ibge) {
-      estadoList = estadoList.filter((c) => c.ibge === ibge);
+    if (estadoIbge) {
+      estadoList = estadoList.filter((e) => e.ibge === estadoIbge);
     }
     return estadoList;
   }
 
-    async listarCidade({ ibge }: FiltroIBGE = {}) {
-    if (!ibge) {
+    async listarCidade({ estadoIbge }: FiltroIBGE = {}) {      
+    if (!estadoIbge) {
       return [];
     }
+
     let cidadeList = cidadeListMock ?? [];
-    cidadeList = cidadeList.filter((c) => c.ufIbge === ibge);
+    cidadeList = cidadeList.filter((c) => c.ufIbge === estadoIbge);
     return cidadeList;
   }
 

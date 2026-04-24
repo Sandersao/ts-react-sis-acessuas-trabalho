@@ -1,0 +1,98 @@
+[class^="grid-"], .grid {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.grid.no-wrap {
+    flex-wrap: nowrap;
+}
+
+
+[class^="grid-"]>*, .grid>* {
+    box-sizing: border-box;
+    height: unset;
+    line-height: unset;
+    display: block;
+}
+
+.grid-1>* {
+    width: 100%;
+}
+
+.grid-2>* {
+    width: calc(calc(100% / 2) - 1em);
+}
+
+.grid-3>* {
+    width: calc(calc(100% / 3) - 1em);
+}
+
+.grid-4>* {
+    width: calc(calc(100% / 4) - 1em);
+}
+
+.grid-5>* {
+    width: calc(calc(100% / 5) - 1em);
+}
+
+.grid-6>* {
+    width: calc(calc(100% / 6) - 1em);
+}
+
+.grid-7>* {
+    width: calc(calc(100% / 7) - 1em);
+}
+
+.grid-8>* {
+    width: calc(calc(100% / 8) - 1em);
+}
+
+.grid-9>* {
+    width: calc(calc(100% / 9) - 1em);
+}
+
+.grid-10>* {
+    width: calc(calc(100% / 10) - 1em);
+}
+
+/* --//-- */
+
+.grid>.obj-1 {
+    width: calc(calc(calc(100% / 10) * 1) - 1em);
+}
+
+.grid>.obj-2 {
+    width: calc(calc(calc(100% / 10) * 2) - 1em);
+}
+
+.grid>.obj-3 {
+    width: calc(calc(calc(100% / 10) * 3) - 1em);
+}
+
+.grid>.obj-4 {
+    width: calc(calc(calc(100% / 10) * 4) - 1em);
+}
+
+.grid>.obj-5 {
+    width: calc(calc(calc(100% / 10) * 5) - 1em);
+}
+
+.grid>.obj-6 {
+    width: calc(calc(calc(100% / 10) * 6) - 1em);
+}
+
+.grid>.obj-7 {
+    width: calc(calc(calc(100% / 10) * 7) - 1em);
+}
+
+.grid>.obj-8 {
+    width: calc(calc(calc(100% / 10) * 8) - 1em);
+}
+
+.grid>.obj-9 {
+    width: calc(calc(calc(100% / 10) * 9) - 1em);
+}
+
+.grid>.obj-10 {
+    width: calc(calc(calc(100% / 10) * 10) - 1em);
+}
