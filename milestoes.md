@@ -1,3 +1,0 @@
-- Ordenação de listagem
-    - A ordenação padrão para as todas as tabelas utilizando os ths como controladores
-- [ ] Entender a possibilidade de incubir o backend de pequenos processos como, criação de oficinas e particiantes, de modo a viaiblizar a centralização da validação
