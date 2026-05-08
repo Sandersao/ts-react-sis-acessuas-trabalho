@@ -5,7 +5,7 @@ import GrupoDetalharScreen from "@src/app/grupo/grupo-detalhar.screen"
 import ParticipanteListarScreen from "@src/app/participante/participante-listar.screen"
 import GrupoCriarScreen from "@src/app/grupo/grupo-criar.screen"
 
-export default function AppRouting() {
+export function AppRouting() {
     return (
     <Routes>
         <Route path="/grupo/listar" element={<GrupoPesquisaScreen />} />
