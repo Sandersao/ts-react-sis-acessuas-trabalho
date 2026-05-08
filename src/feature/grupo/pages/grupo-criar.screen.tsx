@@ -136,7 +136,7 @@ export default function GrupoCriarScreen() {
         onClick={() => setModalAberta("oficina-cadastro")}
       />
       <OficinaLista
-        oficinaList={oficinaList.map(mapperOficinaFormRequestToOficinaResponse)}
+        oficinaList={oficinaList.map((o) => mapperOficinaFormRequestToOficinaResponse(o))}
         acaoList={btnOficinaRemover}
       />
 
