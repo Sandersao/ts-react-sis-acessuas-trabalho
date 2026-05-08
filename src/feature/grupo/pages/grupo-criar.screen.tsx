@@ -7,7 +7,7 @@ import { OficinaFormulario } from "@src/component/oficina/oficina-formulario";
 import type {GrupoCadastrarRequest} from "@src/common/interface/grupo";
 import { mapperOficinaFormRequestToOficinaResponse } from "@src/common/mapper/mapper.oficina-form-request-to-oficina-response";
 import ParticipanteLista from "@src/component/participante/participante-lista";
-import { Modal } from "@src/component/common/modal";
+import { Modal } from "@src/app/layouts/modal";
 import BtnGoToOficinaModalCriacao from "@src/component/common/navegacao/btn-go-to-oficina-modal-criacao";
 import BtnGoToParticipanteModalVinculo from "@src/component/common/navegacao/btn-go-to-participante-modal-vinculo";
 import { ParticipantePesquisa } from "@src/component/participante/participante-pesquisa";
