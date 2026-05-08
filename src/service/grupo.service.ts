@@ -1,9 +1,9 @@
-import { makeUuid } from "../common/function/makeUuid";
+import { makeUuid } from "@src/common/function/make-uuid";
 import type {
   GrupoCadastrarRequest,
   GrupoResponse,
-} from "../common/interface/grupo";
-import { grupoListMock } from "../volatile/mock/grupo";
+} from "@src/common/interface/grupo";
+import { grupoListMock } from "@src/volatile/mock/grupo";
 
 class GrupoService {
   async listar({ id }: { id?: string } = {}) {
@@ -28,10 +28,10 @@ class GrupoService {
           coordenadorId: grupo.coordenadorId!,
           tecnicoNivelSuperiorId: grupo.tecnicoNivelSuperiorId!,
           tecnicoNivelMedioId: grupo.tecnicoNivelMedioId!,
-          crasId: grupo.crasId!,
+          crasId: grupo.cras!.id!,
           registroInsercaoResponsavelId: makeUuid(),
           registroInsercao: new Date(),
-          ...(grupo.orgaoExeucaoId && { orgaoExeucaoId: grupo.orgaoExeucaoId }),
+          ...(grupo.orgaoExeucao?.id && { orgaoExeucaoId: grupo.orgaoExeucao.id }),
         });
       }, 300);
     });

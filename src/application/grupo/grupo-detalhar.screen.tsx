@@ -1,23 +1,23 @@
 import { useParams } from "react-router-dom";
-import { grupoConverter } from "../../common/converter/grupo-converter";
-import GrupoDetalhar from "../../component/grupo/grupo-detalhar";
-import BtnGoToGrupoListar from "../../component/common/navegacao/btn-go-to-grupo-listar";
+import { grupoConverter } from "@src/common/converter/grupo-converter";
+import GrupoDetalhar from "@src/component/grupo/grupo-detalhar";
+import BtnGoToGrupoListar from "@src/component/common/navegacao/btn-go-to-grupo-listar";
 import type {
   GrupoDetalharRequest,
   GrupoResponse,
-} from "../../common/interface/grupo";
-import {OficinaLista} from "../../component/oficina/oficina-lista";
+} from "@src/common/interface/grupo";
+import {OficinaLista} from "@src/component/oficina/oficina-lista";
 import { useEffect, useState } from "react";
-import ParticipanteLista from "../../component/participante/participante-lista";
-import OrgaoDetalhar from "../../component/orgao/orgao-detalhar";
-import ProfissionalLista from "../../component/profissional/profissional-lista";
-import { BtnGoToGrupoEditar } from "../../component/common/navegacao/btn-go-to-grupo-editar";
-import { BtnGoToGrupoInativar } from "../../component/common/navegacao/btn-go-to-grupo-inativar";
-import { makeGrupoService } from "../../service/grupo.service";
-import { makeOficinaService } from "../../service/oficina.service";
-import type { OficinaResponse } from "../../common/interface/oficina";
-import { makeParticipanteService } from "../../service/participante/participante.service";
-import type { ParticipanteResponse } from "../../service/participante/participante.response";
+import ParticipanteLista from "@src/component/participante/participante-lista";
+import OrgaoDetalhar from "@src/component/orgao/orgao-detalhar";
+import ProfissionalLista from "@src/component/profissional/profissional-lista";
+import { BtnGoToGrupoEditar } from "@src/component/common/navegacao/btn-go-to-grupo-editar";
+import { BtnGoToGrupoInativar } from "@src/component/common/navegacao/btn-go-to-grupo-inativar";
+import { makeGrupoService } from "@src/service/grupo.service";
+import { makeOficinaService } from "@src/service/oficina.service";
+import type { OficinaResponse } from "@src/common/interface/oficina";
+import { makeParticipanteService } from "@src/service/participante/participante.service";
+import type { ParticipanteResponse } from "@src/service/participante/participante.response";
 
 const grupoService = makeGrupoService();
 const oficinaService = makeOficinaService();

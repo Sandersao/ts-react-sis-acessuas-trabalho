@@ -1,4 +1,4 @@
-import { Text, type TextCustomEvent } from "./raw/text"
+import { Text, type TextCustomEvent } from "@src/component/common/inputs/raw/text"
 
 type InputCpfProps = {
     onChange?: (e: TextCustomEvent) => void,

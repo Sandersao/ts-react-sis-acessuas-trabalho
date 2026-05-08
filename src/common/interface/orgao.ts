@@ -1,4 +1,5 @@
-import type { UUID } from "../function/makeUuid"
+import type { UUID } from "@src/common/function/make-uuid"
+
 
 type OrgaoCategoria = 'cras' | 'ong'
 

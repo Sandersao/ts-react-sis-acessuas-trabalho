@@ -1,6 +1,6 @@
-import type { UUID } from "../function/makeUuid"
-import type { GrupoModoExecucao } from "./grupo-modo-execucao"
-import type { OrgaoGrupoCadastrarRequest } from "./orgao"
+import type { UUID } from "@src/common/function/make-uuid"
+import type { GrupoModoExecucao } from "@src/common/interface/grupo-modo-execucao"
+import type { OrgaoGrupoCadastrarRequest } from "@src/common/interface/orgao"
 
 export interface VigenciaResponse {
     id: UUID,
@@ -35,9 +35,9 @@ export interface GrupoCadastrarRequest {
     id?: UUID
     nome?: string
     vigenciaId?: UUID
-    coordenadorId?: number
-    tecnicoNivelSuperiorId?: number
-    tecnicoNivelMedioId?: number
+    coordenadorId?: UUID
+    tecnicoNivelSuperiorId?: UUID
+    tecnicoNivelMedioId?: UUID
     modoExecucao: GrupoModoExecucao
     estadoIbge?: number
     cidadeIbge?: number

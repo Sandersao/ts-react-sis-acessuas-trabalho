@@ -1,18 +1,19 @@
-import { profissionalListMock } from "../../../volatile/mock/profissionais";
+import { profissionalListMock } from "@src/volatile/mock/profissionais";
 import type {
   ProfissionalResponse,
   ProfissionalResponseFromacao,
-} from "../../../common/interface/profissional";
+} from "@src/common/interface/profissional";
 import { useEffect, useState } from "react";
-import { Select, type SelectCustomEvent } from "./raw/select";
+import { Select, type SelectCustomEvent } from "@src/component/common/inputs/raw/select";
+import type { UUID } from "@src/common/function/make-uuid";
 
 type ProfissionalProps = {
-  value?: number;
+  value?: UUID;
   label?: string;
-  onChange?: (e: SelectCustomEvent<number>) => void;
+  onChange?: (e: SelectCustomEvent<UUID>) => void;
   orgaoId?: string;
   formacaoList?: ProfissionalResponseFromacao[];
-  removedIdList?: (number | undefined)[];
+  removedIdList?: (UUID | undefined)[];
 };
 
 export default function InputProfissional({
@@ -40,7 +41,7 @@ export default function InputProfissional({
   }, [removedIdList, orgaoId]);
 
   return (
-    <Select<number>
+    <Select<UUID>
       label={label ?? "Profissional"}
       optionList={optionList.map((e) => ({
         key: e.id,

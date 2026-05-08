@@ -2,12 +2,12 @@ import { useState } from "react";
 import {
   OficinaFormRequest,
   type OficinaResponse,
-} from "../../common/interface/oficina";
-import { InputNome } from "../common/inputs/input-nome";
-import { InputArgumento } from "../common/inputs/input-argumento";
-import { mapperOficinaFormRequestToOficinaResponse } from "../../common/mapper/mapper.oficina-form-request-to-oficina-response";
-import { DateField } from "../common/inputs/raw/date";
-import { IntegerField } from "../common/inputs/raw/integer";
+} from "@src/common/interface/oficina";
+import { InputNome } from "@src/component/common/inputs/input-nome";
+import { InputArgumento } from "@src/component/common/inputs/input-argumento";
+import { mapperOficinaFormRequestToOficinaResponse } from "@src/common/mapper/mapper.oficina-form-request-to-oficina-response";
+import { DateField } from "@src/component/common/inputs/raw/date";
+import { IntegerField } from "@src/component/common/inputs/raw/integer";
 
 type OficinaFormularioProps = {
   id?: string;

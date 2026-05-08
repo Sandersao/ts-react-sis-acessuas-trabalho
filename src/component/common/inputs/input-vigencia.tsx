@@ -1,5 +1,5 @@
-import type { UUID } from "../../../common/function/makeUuid";
-import { Select, type SelectCustomEvent } from "./raw/select";
+import type { UUID } from "@src/common/function/make-uuid";
+import { Select, type SelectCustomEvent } from "@src/component/common/inputs/raw/select";
 
 type InputVigenciaPros = {
   value?: UUID

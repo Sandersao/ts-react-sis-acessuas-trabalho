@@ -1,4 +1,4 @@
-import { PaginacaoRequest } from "../commun/paginacao.request";
+import { PaginacaoRequest } from "@src/service/commun/paginacao.request";
 
 export class ParticipanteListarRequest extends PaginacaoRequest{
     grupoId?: string;

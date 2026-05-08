@@ -1,4 +1,4 @@
-import { cidadeListMock, estadoListMock } from "../volatile/mock/localizacao";
+import { cidadeListMock, estadoListMock } from "@src/volatile/mock/localizacao";
 
 type FiltroIBGE = { estadoIbge?: number };
 

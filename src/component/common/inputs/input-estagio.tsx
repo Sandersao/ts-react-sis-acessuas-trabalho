@@ -1,5 +1,5 @@
-import { grupoEstagioList } from "../../../volatile/mock/grupo";
-import { Select, type SelectCustomEvent } from "./raw/select";
+import { grupoEstagioList } from "@src/volatile/mock/grupo";
+import { Select, type SelectCustomEvent } from "@src/component/common/inputs/raw/select";
 
 type EstagioProps = {
   label?: string;

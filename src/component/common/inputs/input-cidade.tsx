@@ -1,5 +1,5 @@
-import { useCidadeList } from "../../../hooks/use-cidade-list";
-import { Select, type SelectCustomEvent } from "./raw/select";
+import { useCidadeList } from "@src/hooks/use-cidade-list";
+import { Select, type SelectCustomEvent } from "@src/component/common/inputs/raw/select";
 
 type InputCidadeParams = {
   onChange?: (e: SelectCustomEvent<number>) => void;

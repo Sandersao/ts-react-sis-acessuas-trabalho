@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
-import type { GrupoResponse } from "../../common/interface/grupo";
-import type { ProfissionalResponse } from "../../common/interface/profissional";
-import { makeProfissionalService } from "../../service/profissional.service";
+import type { GrupoResponse } from "@src/common/interface/grupo";
+import type { ProfissionalResponse } from "@src/common/interface/profissional";
+import { makeProfissionalService } from "@src/service/profissional.service";
 
 type ProfissionalListaProps = {
   grupo?: GrupoResponse;

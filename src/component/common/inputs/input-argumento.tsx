@@ -2,8 +2,8 @@ import { useState } from "react";
 import type {
   OficinaFormRequest,
   OficinaResponse,
-} from "../../../common/interface/oficina";
-import { Text } from "./raw/text";
+} from "@src/common/interface/oficina";
+import { Text } from "@src/component/common/inputs/raw/text";
 
 type InputArgumentoProps = {
   setOficinaForm: React.Dispatch<React.SetStateAction<OficinaFormRequest>>;

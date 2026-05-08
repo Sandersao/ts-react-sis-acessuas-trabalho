@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from "react";
-import type { ParticipanteResponse } from "../../../service/participante/participante.response";
+import type { ParticipanteResponse } from "@src/service/participante/participante.response";
 
 type BtnParticipanteVincularProps = {
   setParticipanteList: Dispatch<SetStateAction<ParticipanteResponse[]>>;

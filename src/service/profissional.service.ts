@@ -1,5 +1,5 @@
-import type { UUID } from "../common/function/makeUuid";
-import { profissionalListMock } from "../volatile/mock/profissionais";
+import type { UUID } from "@src/common/function/make-uuid";
+import { profissionalListMock } from "@src/volatile/mock/profissionais";
 
 type ProfissionalListarPropos = {
   id?: UUID;

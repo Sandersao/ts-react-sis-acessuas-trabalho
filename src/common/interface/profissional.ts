@@ -1,8 +1,8 @@
-import type { UUID } from "../function/makeUuid";
+import type { UUID } from "@src/common/function/make-uuid";
 
 export type ProfissionalResponseVinculoTipo = 'medio' | 'superior' | 'coordenador'
 type ProfissionalResponseVinculo = {
-    profissionalId: number,
+    profissionalId: UUID,
     orgaoId: number,
     vinculoTipo: ProfissionalResponseVinculoTipo
 }

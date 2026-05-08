@@ -1,5 +1,6 @@
+import type { ParticipanteResponse } from "@src/service/participante/participante.response";
 import { Link } from "react-router-dom";
-import type { ParticipanteResponse } from "../../../common/interface/participante";
+
 
 type BtnGoToParticipanteDesvincularParams = {
   participante: ParticipanteResponse;

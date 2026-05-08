@@ -1,7 +1,7 @@
-import type { UUID } from "../function/makeUuid";
+import type { UUID } from "@src/common/function/make-uuid";
 
 export interface OficinaResponse {
-  id: string;
+  id: UUID;
   grupoId: string;
   nome: string;
   argumentoList: string[];
@@ -24,14 +24,14 @@ export interface OficinaCadastroRequest {
 
 export class OficinaFormRequest {
   grupoId?: string;
-  id?: string;
+  id?: UUID;
   nome?: string;
   realizacaoData?: Date;
   cargaHoraria?: number;
   argumentoList: string[] = [];
   constructor(
     grupoId?: string,
-    id?: string,
+    id?: UUID,
     nome?: string,
     realizacaoData?: Date,
     cargaHoraria?: number,

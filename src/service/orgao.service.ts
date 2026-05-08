@@ -1,5 +1,5 @@
-import type { UUID } from "../common/function/makeUuid";
-import { orgaoListMock } from "../volatile/mock/orgao";
+import type { UUID } from "@src/common/function/make-uuid";
+import { orgaoListMock } from "@src/volatile/mock/orgao";
 
 class OrgaoService {
   async listar({ orgaoId }: { orgaoId?: UUID } = {}) {

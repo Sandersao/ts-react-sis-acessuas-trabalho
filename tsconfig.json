@@ -1,4 +1,11 @@
 {
+  "compilerOptions": {
+    /* Path fixing*/
+    "baseUrl": ".",
+    "paths": {
+      "@src/*": ["src/*"]
+    }
+  },
   "files": [],
   "references": [
     { "path": "./tsconfig.app.json" },

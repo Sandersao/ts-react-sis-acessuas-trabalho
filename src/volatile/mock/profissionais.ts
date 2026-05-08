@@ -1,20 +1,23 @@
-import { makeRange } from "../../common/function/make-range";
+import { makeUuid, type UUID } from "@src/common/function/make-uuid";
+import { makeRange } from "@src/common/function/make-range";
 import type {
   ProfissionalResponse,
   ProfissionalResponseFromacao,
   ProfissionalResponseVinculoTipo,
-} from "../../common/interface/profissional";
+} from "@src/common/interface/profissional";
 
 type generateProfissionalProps = {
-  id: number;
+  id: UUID;
   nome: string;
   formacao: ProfissionalResponseFromacao;
+  index: number
 };
 
 function generateProfissional({
   id,
   nome,
   formacao,
+  index
 }: generateProfissionalProps): ProfissionalResponse {
   const vinculoTipo = ((): ProfissionalResponseVinculoTipo =>{
     const random = Math.random() * 3;
@@ -33,7 +36,7 @@ function generateProfissional({
     nome: nome,
     formacao: formacao,
     vinculo: {
-      orgaoId: Number.parseInt((id/5).toFixed(0)),
+      orgaoId: Number.parseInt((index/5).toFixed(0)),
       profissionalId: id,
       vinculoTipo: vinculoTipo
     }
@@ -59,9 +62,10 @@ if (profissionalListMock.length === 0) {
 
     profissionalListMock.push(
       generateProfissional({
-        id: index+1,
+        id: makeUuid(),
         nome: `Pessoa ${i}`,
         formacao: formacao,
+        index: index
       })
     );
   }

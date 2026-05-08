@@ -1,9 +1,8 @@
-import { makeUuid } from "../common/function/makeUuid";
 import type {
   OficinaCadastroRequest,
   OficinaResponse,
-} from "../common/interface/oficina";
-import { oficinaListMock } from "../volatile/mock/oficina";
+} from "@src/common/interface/oficina";
+import { oficinaListMock } from "@src/volatile/mock/oficina";
 
 class OficinaService {
   async listar({ grupoId }: { grupoId?: string } = {}) {
@@ -20,18 +19,16 @@ class OficinaService {
     return new Promise((resolve) => {
       setTimeout(() => {
         resolve(
-          oficinaList.map((o) => {
-            return {
+          /** @todo Understand and correct this cast problem */
+          oficinaList.map((o) => ({
               id: o.id!,
               grupoId: o.grupoId!,
               nome: o.nome!,
               argumentoList: o.argumentoList!,
               realizacaoData: o.realizacaoData!,
               cargaHoraria: o.cargaHoraria!,
-              insercaoData: new Date(),
-              insercaoResponsavelId: makeUuid(),
-            };
-          })
+            } as OficinaResponse)
+          )
         );
       }, 200);
     });

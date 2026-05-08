@@ -1,14 +1,14 @@
-import { like } from "../../common/function/like";
+import { like } from "@src/common/function/like";
 import {
   participanteListMock,
   participanteVinculoListMock,
-} from "../../volatile/mock/participante";
-import { makePaginacalService } from "../commun/paginacao.service";
-import type { ParticipanteListarRequest } from "./participante-listar.request";
+} from "@src/volatile/mock/participante";
+import { makePaginacalService } from "@src/service/commun/paginacao.service";
+import type { ParticipanteListarRequest } from "@src/service/participante/participante-listar.request";
 import type {
   ParticipanteVinculoRequest,
   ParticipanteVinculoResponse,
-} from "./participante.response";
+} from "@src/service/participante/participante.response";
 
 class ParticipanteService {
   private readonly paginacao = makePaginacalService();

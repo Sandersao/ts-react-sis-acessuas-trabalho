@@ -1,5 +1,5 @@
-import type { GrupoResponse } from "../../common/interface/grupo";
-import BtnGoToGrupoGerenciar from "../common/navegacao/btn-go-to-grupo-gerenciar";
+import type { GrupoResponse } from "@src/common/interface/grupo";
+import BtnGoToGrupoGerenciar from "@src/component/common/navegacao/btn-go-to-grupo-gerenciar";
 
 type GrupoListarRowProps = { grupo: GrupoResponse };
 

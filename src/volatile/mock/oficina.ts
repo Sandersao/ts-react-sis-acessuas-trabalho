@@ -1,8 +1,9 @@
-import type { OficinaResponse } from "../../common/interface/oficina";
+import { makeUuid, type UUID } from "@src/common/function/make-uuid";
+import type { OficinaResponse } from "@src/common/interface/oficina";
 
 type generateOficinaProps = {
-  id: number;
-  grupoId: number;
+  id: UUID;
+  grupoId: UUID;
   nome: string;
   realizacaoData: Date;
   cargaHoraria: number;
@@ -19,24 +20,28 @@ function generateOficina({
     id: id,
     grupoId: grupoId,
     nome: nome,
-    argumentoOutros: [],
+    argumentoList: [],
     realizacaoData: realizacaoData,
     cargaHoraria: cargaHoraria,
     insercaoData: new Date(),
-    insercaoResponsavelId: 1,
+    insercaoResponsavelId: makeUuid(),
   };
 }
 
 const oficinaListMock: OficinaResponse[] = [];
 
 if (oficinaListMock.length === 0) {
+  let grupoId = makeUuid();
   for (let i = 1; i <= 100; i++) {
-    const grupoId = Number.parseInt((i / 10).toString());
+    if(i % 10 === 0){
+      grupoId = makeUuid();
+    }
+
     const cargaHoraria = Number.parseInt((Math.random() * 7).toString()) + 1;
     const dataExecucao = new Date(`2025-02-${Number.parseInt(((Math.random() * 27)+1).toString())}`)
     oficinaListMock.push(
       generateOficina({
-        id: i,
+        id: makeUuid(),
         grupoId: grupoId,
         nome: `Grupo ${i}`,
         cargaHoraria: cargaHoraria,

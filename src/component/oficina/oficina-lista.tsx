@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import type { OficinaResponse } from "../../common/interface/oficina";
-import { dateToBrDate } from "../../common/pipes/datePipes";
-import { limitarTexto } from "../common/styles";
+import type { OficinaResponse } from "@src/common/interface/oficina";
+import { dateToBrDate } from "@src/common/pipes/datePipes";
+import { limitarTexto } from "@src/component/common/styles";
 
 type OficinaListaProps = {
   oficinaList: OficinaResponse[];

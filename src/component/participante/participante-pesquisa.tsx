@@ -1,9 +1,9 @@
 import { useState, type Dispatch, type SetStateAction } from "react";
-import { InputCpf } from "../common/inputs/input-cpf";
-import { InputNome } from "../common/inputs/input-nome";
-import { InputPisNis } from "../common/inputs/input-pis-nis";
-import { makeParticipanteService } from "../../service/participante/participante.service";
-import type { ParticipanteResponse } from "../../service/participante/participante.response";
+import { InputCpf } from "@src/component/common/inputs/input-cpf";
+import { InputNome } from "@src/component/common/inputs/input-nome";
+import { InputPisNis } from "@src/component/common/inputs/input-pis-nis";
+import { makeParticipanteService } from "@src/service/participante/participante.service";
+import type { ParticipanteResponse } from "@src/service/participante/participante.response";
 
 type ParticipantePesquisaProps = {
   onPesquisar: () => void;

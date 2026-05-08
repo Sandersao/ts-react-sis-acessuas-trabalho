@@ -1,5 +1,5 @@
-import { useEstadoList } from "../../../hooks/use-estado-list";
-import { Select, type SelectCustomEvent } from "./raw/select";
+import { useEstadoList } from "@src/hooks/use-estado-list";
+import { Select, type SelectCustomEvent } from "@src/component/common/inputs/raw/select";
 
 type EstadoProps = {
   onChange?: (e: SelectCustomEvent<number>) => void;

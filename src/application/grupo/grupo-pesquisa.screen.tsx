@@ -2,11 +2,11 @@ import { useState } from "react";
 import type {
   GrupoListarRequest,
   GrupoResponse,
-} from "../../common/interface/grupo";
-import GrupoPesquisa from "../../component/grupo/grupo-pesquisa";
-import GrupoLista from "../../component/grupo/grupo-lista";
-import BtnGoToGrupoCriar from "../../component/common/navegacao/btn-go-to-grupo-criar";
-import { makeGrupoService } from "../../service/grupo.service";
+} from "@src/common/interface/grupo";
+import GrupoPesquisa from "@src/component/grupo/grupo-pesquisa";
+import GrupoLista from "@src/component/grupo/grupo-lista";
+import BtnGoToGrupoCriar from "@src/component/common/navegacao/btn-go-to-grupo-criar";
+import { makeGrupoService } from "@src/service/grupo.service";
 
 const grupoService = makeGrupoService()
 
