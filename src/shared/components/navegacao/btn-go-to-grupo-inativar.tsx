@@ -1,5 +1,5 @@
+import type { GrupoResponse } from "@src/feature/grupo/dto/grupo-listar.dto";
 import { Link } from "react-router-dom";
-import type { GrupoResponse } from "@src/common/interface/grupo";
 
 type BtnGoToGrupoEditarParams = { grupo: GrupoResponse };
 

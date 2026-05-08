@@ -1,5 +1,6 @@
 import { makeRange } from "@src/common/function/make-range";
-import type { ParticipanteResponse, ParticipanteVinculoResponse } from "@src/service/participante/participante.response";
+import type { ParticipanteVinculoResponse } from "@src/feature/participante/dto/participante-vincular.dto";
+import type { ParticipanteResponse } from "@src/feature/participante/dto/participante.listar.dto";
 
 type generateParticipanteProps = {
   id: number;

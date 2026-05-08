@@ -1,7 +1,7 @@
 import type {
   OficinaCadastroRequest,
   OficinaResponse,
-} from "@src/common/interface/oficina";
+} from "@src/feature/oficina/dto/oficina";
 import { oficinaListMock } from "@src/volatile/mock/oficina";
 
 class OficinaService {

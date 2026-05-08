@@ -1,4 +1,4 @@
-import type { GrupoModoExecucaoTipo } from "@src/common/interface/grupo-modo-execucao";
+import type { GrupoModoExecucaoTipo } from "@src/feature/grupo/types/grupo-execucao-tipo";
 import { Select, type SelectCustomEvent } from "@src/shared/components/inputs/raw/select";
 
 type InputTipoExecucaoProps = {

@@ -1,4 +1,3 @@
-import type { GrupoCadastrarRequest } from "@src/common/interface/grupo";
 import InputCidade from "@src/shared/components/inputs/input-cidade";
 import InputEstado from "@src/shared/components/inputs/input-estado";
 import InputOrgao from "@src/shared/components/inputs/input-orgao";
@@ -6,6 +5,7 @@ import InputProfissional from "@src/shared/components/inputs/input-profissional"
 import { InputVigencia } from "@src/shared/components/inputs/input-vigencia";
 import { InputNome } from "@src/shared/components/inputs/input-nome";
 import { InputTipoExecucao } from "@src/shared/components/inputs/input-tipo-execucao";
+import type { GrupoCadastrarRequest } from "../dto/grupo-cadastrar.dto";
 
 type GrupoFormularioProps = {
   grupo: GrupoCadastrarRequest;

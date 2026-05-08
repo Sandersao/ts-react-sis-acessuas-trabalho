@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import { toLocalDate } from "@src/common/function/to-locale-date";
-import type { ParticipanteResponse } from "@src/service/participante/participante.response";
+import type { ParticipanteResponse } from "../dto/participante.listar.dto";
 
 type ParticipanteListaProps = {
   participanteList: ParticipanteResponse[];

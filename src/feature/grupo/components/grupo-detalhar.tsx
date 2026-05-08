@@ -1,19 +1,17 @@
 import { useEffect, useState } from "react";
-import type { GrupoResponse } from "@src/common/interface/grupo";
-import { makeGrupoService } from "@src/service/grupo.service";
-import type { UUID } from "@src/common/function/make-uuid";
+import type { UUID } from "@src/shared/type/uuid";
+import { grupoListar } from "../service/grupo.service";
+import type { GrupoResponse } from "../dto/grupo-listar.dto";
 
 type GrupoDetalharParams = { grupo?: GrupoResponse; grupoId?: UUID };
-
-const grupoService = makeGrupoService();
 
 export default function GrupoDetalhar(props: Readonly<GrupoDetalharParams>) {
   const [grupoFromApi, setGrupoFromApi] = useState<GrupoResponse>();
 
   useEffect(() => {
     if (props?.grupoId !== undefined && props?.grupo === undefined) {
-      grupoService
-        .listar({ id: props.grupoId })
+      
+        grupoListar({ id: props.grupoId })
         .then((gl) => setGrupoFromApi(gl?.[0]))
         .catch((e) => console.error("Impossível carregar o grupo", e));
     }

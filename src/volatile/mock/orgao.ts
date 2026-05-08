@@ -1,5 +1,5 @@
 import { makeUuid } from "@src/common/function/make-uuid"
-import type { OrgaoResponse } from "@src/common/interface/orgao"
+import type { OrgaoResponse } from "@src/feature/orgao/dto/orgao"
 
 const orgaoListMock: OrgaoResponse[] = [
     {id: makeUuid(), nome: 'Órgão de testes 1', cidadeIbge: 1200013, categoria: "cras"},

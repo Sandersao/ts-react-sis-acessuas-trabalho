@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { orgaoListMock } from "@src/volatile/mock/orgao";
-import type { OrgaoResponse } from "@src/common/interface/orgao";
+import type { OrgaoResponse } from "@src/feature/orgao/dto/orgao";
 import { Select, type SelectCustomEvent } from "@src/shared/components/inputs/raw/select";
-import type { UUID } from "@src/common/function/make-uuid";
-import type { GrupoCadastrarRequest } from "@src/common/interface/grupo";
+import type { UUID } from "@src/shared/type/uuid";
+import type { GrupoCadastrarRequest } from "@src/feature/grupo/dto/grupo-cadastrar.dto";
 
 type InputOrgaoParams = {
   label?: string;

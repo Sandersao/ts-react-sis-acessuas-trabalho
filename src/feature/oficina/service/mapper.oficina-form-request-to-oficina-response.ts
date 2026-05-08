@@ -1,5 +1,5 @@
 import { makeUuid } from "@src/common/function/make-uuid";
-import type { OficinaFormRequest, OficinaResponse } from "@src/common/interface/oficina";
+import type { OficinaFormRequest, OficinaResponse } from "@src/feature/oficina/dto/oficina";
 
 export function mapperOficinaFormRequestToOficinaResponse(
   request: OficinaFormRequest

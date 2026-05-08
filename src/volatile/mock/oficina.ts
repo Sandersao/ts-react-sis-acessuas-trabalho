@@ -1,5 +1,6 @@
-import { makeUuid, type UUID } from "@src/common/function/make-uuid";
-import type { OficinaResponse } from "@src/common/interface/oficina";
+import { type UUID } from "@src/shared/type/uuid";
+import type { OficinaResponse } from "@src/feature/oficina/dto/oficina";
+import { makeUuid } from "@src/common/function/make-uuid";
 
 type generateOficinaProps = {
   id: UUID;

@@ -1,12 +1,10 @@
 export function like(value: string, pattern: string): boolean {
-  // Escapa caracteres especiais de regex
-  const escaped = pattern.replace(/[-\/\\^$+?.()|[\]{}]/g, "\\$&");
+  const escaped = pattern.replaceAll(/[-/\\^$+?.()|[\]{}]/, String.raw`\\$&`);
 
-  // Converte LIKE → regex
   const regexPattern = "^" +
     escaped
-      .replace(/%/g, ".*")   // % → qualquer coisa
-      .replace(/_/g, ".")    // _ → um caractere
+      .replaceAll(/%/, ".*")
+      .replaceAll(/_/, ".")
     + "$";
 
   const regex = new RegExp(regexPattern, "i"); // "i" = case insensitive

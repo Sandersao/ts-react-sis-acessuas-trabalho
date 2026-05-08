@@ -1,14 +1,12 @@
-import "@src/style/theme/theme-default.css";
+import "@src/assets/styles/theme-default.css";
 
-import "@src/style/fix.css";
-import "@src/style/table.css";
-import "@src/style/container.css";
-import "@src/style/titulos.css";
+import "@src/assets/styles/fix.css";
+import "@src/assets/styles/table.css";
+import "@src/assets/styles/container.css";
+import "@src/assets/styles/texts.css";
+import "@src/assets/styles/grid.css";
 
-import "@src/style/form/button.css";
-import "@src/style/form/button-danger.css"
-import "@src/style/form/form.css";
-import "@src/style/form/input.css";
-
-import "@src/style/grid.css";
-import "@src/style/menu.css";
+import "@src/shared/components/inputs/raw/styles/button.css";
+import "@src/shared/components/inputs/raw/styles/button-danger.css"
+import "@src/shared/components/inputs/raw/styles/form.css";
+import "@src/shared/components/inputs/raw/styles/input.css";

@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from "react";
-import type { OficinaResponse } from "@src/common/interface/oficina";
+import type { OficinaResponse } from "@src/feature/oficina/dto/oficina";
 
 type BtnOficinaRemoverProps = {
   setOficinaList: Dispatch<SetStateAction<OficinaResponse[]>>;

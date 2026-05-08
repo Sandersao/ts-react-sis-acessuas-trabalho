@@ -1,10 +1,11 @@
-import { makeUuid, type UUID } from "@src/common/function/make-uuid";
+import { type UUID } from "@src/shared/type/uuid";
 import { makeRange } from "@src/common/function/make-range";
 import type {
   ProfissionalResponse,
   ProfissionalResponseFromacao,
   ProfissionalResponseVinculoTipo,
-} from "@src/common/interface/profissional";
+} from "@src/feature/profissional/dto/profissional";
+import { makeUuid } from "@src/common/function/make-uuid";
 
 type generateProfissionalProps = {
   id: UUID;

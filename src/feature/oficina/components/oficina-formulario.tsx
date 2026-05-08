@@ -2,10 +2,10 @@ import { useState } from "react";
 import {
   OficinaFormRequest,
   type OficinaResponse,
-} from "@src/common/interface/oficina";
+} from "@src/feature/oficina/dto/oficina";
 import { InputNome } from "@src/shared/components/inputs/input-nome";
 import { InputArgumento } from "@src/shared/components/inputs/input-argumento";
-import { mapperOficinaFormRequestToOficinaResponse } from "@src/common/mapper/mapper.oficina-form-request-to-oficina-response";
+import { mapperOficinaFormRequestToOficinaResponse } from "@src/feature/oficina/service/mapper.oficina-form-request-to-oficina-response";
 import { DateField } from "@src/shared/components/inputs/raw/date";
 import { IntegerField } from "@src/shared/components/inputs/raw/integer";
 

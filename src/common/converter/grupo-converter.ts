@@ -1,6 +1,6 @@
 import type { Params } from "react-router-dom";
-import type { GrupoDetalharRequest } from "@src/common/interface/grupo";
-import type { UUID } from "@src/common/function/make-uuid";
+import type { GrupoDetalharRequest } from "@src/feature/grupo/dto/grupo-detalhar.dto";
+import type { UUID } from "@src/shared/type/uuid";
 
 export const grupoConverter = {
   useParamsParaGrupoDetalharRequest: (

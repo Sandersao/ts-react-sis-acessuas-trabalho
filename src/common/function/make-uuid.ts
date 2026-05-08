@@ -1,4 +1,4 @@
-export type UUID = `${string}-${string}-${string}-${string}-${string}`
+import type { UUID } from "@src/shared/type/uuid";
 
 export function makeUuid(): UUID{
     return crypto.randomUUID();

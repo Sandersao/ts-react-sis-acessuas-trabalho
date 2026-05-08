@@ -1,6 +1,6 @@
 import { makeUuid } from "@src/common/function/make-uuid"
-import type { Tipificacao } from "@src/common/interface/commum"
-import type { GrupoResponse } from "@src/common/interface/grupo"
+import type { GrupoResponse } from "@src/feature/grupo/dto/grupo-listar.dto"
+import type { Tipificacao } from "@src/shared/dto/commum"
 
 export const grupoEstagioList: Tipificacao[] = [
     { id: 1, nome: 'Ativo' },

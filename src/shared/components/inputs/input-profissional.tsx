@@ -2,10 +2,10 @@ import { profissionalListMock } from "@src/volatile/mock/profissionais";
 import type {
   ProfissionalResponse,
   ProfissionalResponseFromacao,
-} from "@src/common/interface/profissional";
+} from "@src/feature/profissional/dto/profissional";
 import { useEffect, useState } from "react";
 import { Select, type SelectCustomEvent } from "@src/shared/components/inputs/raw/select";
-import type { UUID } from "@src/common/function/make-uuid";
+import type { UUID } from "@src/shared/type/uuid";
 
 type ProfissionalProps = {
   value?: UUID;

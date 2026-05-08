@@ -1,4 +1,4 @@
-import type { ParticipanteResponse } from "@src/service/participante/participante.response";
+import type { ParticipanteResponse } from "@src/feature/participante/dto/participante.listar.dto";
 import { Link } from "react-router-dom";
 
 

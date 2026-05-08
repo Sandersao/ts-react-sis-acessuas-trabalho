@@ -1,32 +1,30 @@
-import { useState } from "react";
-import BtnGoToGrupoListar from "@src/shared/components/navegacao/btn-go-to-grupo-listar";
-import { OficinaLista } from "@src/feature/oficina/components/oficina-lista";
-import type { OficinaResponse } from "@src/common/interface/oficina";
-import { GrupoFormulario } from "@src/feature/grupo/components/grupo-formulario";
-import { OficinaFormulario } from "@src/feature/oficina/components/oficina-formulario";
-import type {GrupoCadastrarRequest} from "@src/common/interface/grupo";
-import { mapperOficinaFormRequestToOficinaResponse } from "@src/common/mapper/mapper.oficina-form-request-to-oficina-response";
-import ParticipanteLista from "@src/feature/participante/components/participante-lista";
 import { Modal } from "@src/app/layouts/modal";
+import { GrupoFormulario } from "@src/feature/grupo/components/grupo-formulario";
+import { grupoCadastrar } from "@src/feature/grupo/service/grupo.service";
+import { OficinaFormulario } from "@src/feature/oficina/components/oficina-formulario";
+import { OficinaLista } from "@src/feature/oficina/components/oficina-lista";
+import type { OficinaResponse } from "@src/feature/oficina/dto/oficina";
+import { mapperOficinaFormRequestToOficinaResponse } from "@src/feature/oficina/service/mapper.oficina-form-request-to-oficina-response";
+import { makeOficinaService } from "@src/feature/oficina/service/oficina.service";
+import ParticipanteLista from "@src/feature/participante/components/participante-lista";
+import { ParticipantePesquisa } from "@src/feature/participante/components/participante-pesquisa";
+import type { ParticipanteResponse } from "@src/feature/participante/dto/participante.listar.dto";
+import { mapperParticipanteResponseToParticipanteVinculoRequest } from "@src/feature/participante/services/mapper.participante-response-to-participante-vinculo-request";
+import { participanteVinculoCriar } from "@src/feature/participante/services/participante.service";
+import BtnGoToGrupoListar from "@src/shared/components/navegacao/btn-go-to-grupo-listar";
 import BtnGoToOficinaModalCriacao from "@src/shared/components/navegacao/btn-go-to-oficina-modal-criacao";
 import BtnGoToParticipanteModalVinculo from "@src/shared/components/navegacao/btn-go-to-participante-modal-vinculo";
-import { ParticipantePesquisa } from "@src/feature/participante/components/participante-pesquisa";
-import BtnParticipanteVincular from "@src/shared/components/navegacao/btn-participante-vincular";
-import type { ParticipanteResponse } from "@src/service/participante/participante.response";
-import BtnParticipanteDesvincular from "@src/shared/components/navegacao/btn-participante-desvincular";
 import BtnOficinaRemover from "@src/shared/components/navegacao/btn-oficina-remover";
-import { makeUuid } from "@src/common/function/make-uuid";
-import { makeGrupoService } from "@src/service/grupo.service";
-import { makeOficinaService } from "@src/service/oficina.service";
-import { makeParticipanteService } from "@src/service/participante/participante.service";
+import BtnParticipanteDesvincular from "@src/shared/components/navegacao/btn-participante-desvincular";
+import BtnParticipanteVincular from "@src/shared/components/navegacao/btn-participante-vincular";
+import { useState } from "react";
 import { useNavigate, type NavigateFunction } from "react-router-dom";
-import { mapperParticipanteResponseToParticipanteVinculoRequest } from "@src/common/mapper/mapper.participante-response-to-participante-vinculo-request";
+import type { GrupoCadastrarRequest } from "../dto/grupo-cadastrar.dto";
+import { makeUuid } from "@src/common/function/make-uuid";
 
 type GrupoCriarModal = "oficina-cadastro" | "participante-vinculo";
 
-const grupoService = makeGrupoService();
 const oficinaService = makeOficinaService();
-const participanteService = makeParticipanteService();
 
 const persistir = async (
   {
@@ -45,7 +43,7 @@ const persistir = async (
 ) => {
   let grupoPersistido;
   while (grupoPersistido === undefined && tryCount < tryMax) {
-    grupoPersistido = await grupoService.cadastrar(grupo);
+    grupoPersistido = await grupoCadastrar(grupo);
   }
   tryCount = 0;
   if (!grupoPersistido) {
@@ -67,7 +65,7 @@ const persistir = async (
 
   let participanteListInterno;
   while (participanteListInterno === undefined && tryCount < tryMax) {
-    participanteListInterno = await participanteService.vincular(
+    participanteListInterno = await participanteVinculoCriar(
       participanteList.map((p) =>
         mapperParticipanteResponseToParticipanteVinculoRequest(grupo.id, p)
       )
@@ -86,7 +84,7 @@ export default function GrupoCriarScreen() {
   const navigate = useNavigate();
   const [modalAberta, setModalAberta] = useState<GrupoCriarModal>();
 
-  const [grupo, setGrupo] = useState<GrupoCadastrarRequest>({ id: makeUuid(), modoExecucao: {tipo: 'direta'} });
+  const [grupo, setGrupo] = useState<GrupoCadastrarRequest>({ id: makeUuid(), nome: '', modoExecucao: {tipo: 'direta'} });
   const [oficinaList, setOficinaList] = useState<OficinaResponse[]>([]);
   const [participanteList, setParticipanteList] = useState<
     ParticipanteResponse[]

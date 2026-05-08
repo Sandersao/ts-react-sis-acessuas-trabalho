@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { makeEnderecoService } from "@src/service/endereco.service";
-import type { Cidade } from "@src/common/interface/grupo";
-import { Cache } from "@src/common/util/cache";
+import { makeEnderecoService } from "@src/feature/endereco/service/endereco.service";
+import { Cache } from "@src/shared/util/cache";
+import type { Cidade } from "@src/feature/endereco/dto/endereco-listar.dto";
 
 const cache = new Cache<Cidade[]>()
 

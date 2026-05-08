@@ -2,7 +2,7 @@ import { useState } from "react";
 import type {
   OficinaFormRequest,
   OficinaResponse,
-} from "@src/common/interface/oficina";
+} from "@src/feature/oficina/dto/oficina";
 import { Text } from "@src/shared/components/inputs/raw/text";
 
 type InputArgumentoProps = {

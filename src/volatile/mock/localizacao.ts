@@ -1,4 +1,4 @@
-import type { Cidade, Estado } from "@src/common/interface/grupo"
+import type { Cidade, Estado } from "@src/feature/endereco/dto/endereco-listar.dto"
 
 const cidadeListMock: Cidade[] = [
     { ibge: 1200013, nome: 'Acrelândia', ufIbge: 12 },

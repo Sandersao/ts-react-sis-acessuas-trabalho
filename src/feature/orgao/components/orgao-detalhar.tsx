@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import type { Cidade, Estado } from "@src/common/interface/grupo";
-import type { OrgaoResponse } from "@src/common/interface/orgao";
-import { makeOrgaoService } from "@src/service/orgao.service";
-import { makeEnderecoService } from "@src/service/endereco.service";
-import type { UUID } from "@src/common/function/make-uuid";
+import type { OrgaoResponse } from "@src/feature/orgao/dto/orgao";
+import { makeOrgaoService } from "@src/feature/orgao/service/orgao.service";
+import { makeEnderecoService } from "@src/feature/endereco/service/endereco.service";
+import type { UUID } from "@src/shared/type/uuid";
+import type { Cidade, Estado } from "@src/feature/endereco/dto/endereco-listar.dto";
 
 type OrgaoDetalharParams = { orgaoId?: UUID };
 

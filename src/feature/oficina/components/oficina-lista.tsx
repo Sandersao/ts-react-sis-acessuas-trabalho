@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import type { OficinaResponse } from "@src/common/interface/oficina";
-import { dateToBrDate } from "@src/common/pipes/datePipes";
+import type { OficinaResponse } from "@src/feature/oficina/dto/oficina";
+import { toLocalDate } from "@src/common/function/to-locale-date";
 
 type OficinaListaProps = {
   oficinaList: OficinaResponse[];
@@ -35,7 +35,7 @@ export function OficinaLista({
                 {oficina.id}
               </td>
               <td>{oficina.nome}</td>
-              <td>{dateToBrDate(oficina.realizacaoData) ?? "--"}</td>
+              <td>{toLocalDate(oficina.realizacaoData) ?? "--"}</td>
               <td>{oficina.cargaHoraria ?? "--"}</td>
               {acaoList && <td>{acaoList(oficina)}</td>}
             </tr>

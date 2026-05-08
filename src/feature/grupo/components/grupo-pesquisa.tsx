@@ -1,12 +1,10 @@
-import type {
-  GrupoCadastrarRequest,
-  GrupoListarRequest,
-} from "@src/common/interface/grupo";
 import InputEstado from "@src/shared/components/inputs/input-estado";
 import InputCidade from "@src/shared/components/inputs/input-cidade";
 import InputOrgao from "@src/shared/components/inputs/input-orgao";
 import InputEstagio from "@src/shared/components/inputs/input-estagio";
-import type { UUID } from "@src/common/function/make-uuid";
+import type { UUID } from "@src/shared/type/uuid";
+import type { GrupoListarRequest } from "../dto/grupo-listar.dto";
+import type { GrupoCadastrarRequest } from "../dto/grupo-cadastrar.dto";
 
 type GrupoPesquisaParams = {
   request: GrupoListarRequest;
