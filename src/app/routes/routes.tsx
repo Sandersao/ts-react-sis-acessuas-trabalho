@@ -1,5 +1,5 @@
 import { Routes, Route } from "react-router-dom"
-import NotFound from "@src/component/common/not-found"
+import NotFound from "@src/shared/pages/not-found"
 import GrupoPesquisaScreen from "@src/feature/grupo/pages/grupo-pesquisa.screen"
 import GrupoDetalharScreen from "@src/feature/grupo/pages/grupo-detalhar.screen"
 import ParticipanteListarScreen from "@src/feature/participante/pages/participante-listar.screen"

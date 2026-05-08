@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import type { OficinaResponse } from "@src/common/interface/oficina";
 import { dateToBrDate } from "@src/common/pipes/datePipes";
-import { limitarTexto } from "@src/component/common/styles";
 
 type OficinaListaProps = {
   oficinaList: OficinaResponse[];
@@ -32,7 +31,7 @@ export function OficinaLista({
         {oficinaList.length > 0 &&
           oficinaList.map((oficina) => (
             <tr key={oficina.id}>
-              <td title={oficina.id} style={limitarTexto()}>
+              <td title={oficina.id} className="-5">
                 {oficina.id}
               </td>
               <td>{oficina.nome}</td>

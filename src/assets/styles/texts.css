@@ -25,3 +25,11 @@ h2.titulo{
     margin-top: 34.5px;
     color: #2e7d32;
 }
+
+.limitar-texto-5 {
+    display: inline-block;
+    max-width: 5ch;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis
+}
