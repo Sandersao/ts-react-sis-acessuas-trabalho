@@ -1,10 +1,9 @@
 import { Routes, Route } from "react-router-dom"
 import NotFound from "@src/component/common/not-found"
-import GrupoPesquisaScreen from "@src/application/grupo/grupo-pesquisa.screen"
-import GrupoDetalharScreen from "@src/application/grupo/grupo-detalhar.screen"
-// import OficinaListarScreen from "@src/application/oficina/oficina-listar.screen"
-import ParticipanteListarScreen from "@src/application/participante/participante-listar.screen"
-import GrupoCriarScreen from "@src/application/grupo/grupo-criar.screen"
+import GrupoPesquisaScreen from "@src/app/grupo/grupo-pesquisa.screen"
+import GrupoDetalharScreen from "@src/app/grupo/grupo-detalhar.screen"
+import ParticipanteListarScreen from "@src/app/participante/participante-listar.screen"
+import GrupoCriarScreen from "@src/app/grupo/grupo-criar.screen"
 
 export default function AppRouting() {
     return (
