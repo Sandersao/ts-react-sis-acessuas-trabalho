@@ -1,18 +1,18 @@
 import { useParams } from "react-router-dom";
 import { grupoConverter } from "@src/common/converter/grupo-converter";
-import GrupoDetalhar from "@src/component/grupo/grupo-detalhar";
-import BtnGoToGrupoListar from "@src/component/common/navegacao/btn-go-to-grupo-listar";
+import GrupoDetalhar from "@src/feature/grupo/components/grupo-detalhar";
+import BtnGoToGrupoListar from "@src/shared/components/navegacao/btn-go-to-grupo-listar";
 import type {
   GrupoDetalharRequest,
   GrupoResponse,
 } from "@src/common/interface/grupo";
-import {OficinaLista} from "@src/component/oficina/oficina-lista";
+import {OficinaLista} from "@src/feature/oficina/components/oficina-lista";
 import { useEffect, useState } from "react";
-import ParticipanteLista from "@src/component/participante/participante-lista";
-import OrgaoDetalhar from "@src/component/orgao/orgao-detalhar";
-import ProfissionalLista from "@src/component/profissional/profissional-lista";
-import { BtnGoToGrupoEditar } from "@src/component/common/navegacao/btn-go-to-grupo-editar";
-import { BtnGoToGrupoInativar } from "@src/component/common/navegacao/btn-go-to-grupo-inativar";
+import ParticipanteLista from "@src/feature/participante/components/participante-lista";
+import OrgaoDetalhar from "@src/feature/orgao/components/orgao-detalhar";
+import ProfissionalLista from "@src/feature/profissional/components/profissional-lista";
+import { BtnGoToGrupoEditar } from "@src/shared/components/navegacao/btn-go-to-grupo-editar";
+import { BtnGoToGrupoInativar } from "@src/shared/components/navegacao/btn-go-to-grupo-inativar";
 import { makeGrupoService } from "@src/service/grupo.service";
 import { makeOficinaService } from "@src/service/oficina.service";
 import type { OficinaResponse } from "@src/common/interface/oficina";

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { orgaoListMock } from "@src/volatile/mock/orgao";
 import type { OrgaoResponse } from "@src/common/interface/orgao";
-import { Select, type SelectCustomEvent } from "@src/component/common/inputs/raw/select";
+import { Select, type SelectCustomEvent } from "@src/shared/components/inputs/raw/select";
 import type { UUID } from "@src/common/function/make-uuid";
 import type { GrupoCadastrarRequest } from "@src/common/interface/grupo";
 

@@ -3,7 +3,7 @@ import type {
   OficinaFormRequest,
   OficinaResponse,
 } from "@src/common/interface/oficina";
-import { Text } from "@src/component/common/inputs/raw/text";
+import { Text } from "@src/shared/components/inputs/raw/text";
 
 type InputArgumentoProps = {
   setOficinaForm: React.Dispatch<React.SetStateAction<OficinaFormRequest>>;

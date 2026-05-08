@@ -1,11 +1,11 @@
 import type { GrupoCadastrarRequest } from "@src/common/interface/grupo";
-import InputCidade from "@src/component/common/inputs/input-cidade";
-import InputEstado from "@src/component/common/inputs/input-estado";
-import InputOrgao from "@src/component/common/inputs/input-orgao";
-import InputProfissional from "@src/component/common/inputs/input-profissional";
-import { InputVigencia } from "@src/component/common/inputs/input-vigencia";
-import { InputNome } from "@src/component/common/inputs/input-nome";
-import { InputTipoExecucao } from "@src/component/common/inputs/input-tipo-execucao";
+import InputCidade from "@src/shared/components/inputs/input-cidade";
+import InputEstado from "@src/shared/components/inputs/input-estado";
+import InputOrgao from "@src/shared/components/inputs/input-orgao";
+import InputProfissional from "@src/shared/components/inputs/input-profissional";
+import { InputVigencia } from "@src/shared/components/inputs/input-vigencia";
+import { InputNome } from "@src/shared/components/inputs/input-nome";
+import { InputTipoExecucao } from "@src/shared/components/inputs/input-tipo-execucao";
 
 type GrupoFormularioProps = {
   grupo: GrupoCadastrarRequest;

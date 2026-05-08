@@ -3,9 +3,9 @@ import type {
   GrupoListarRequest,
   GrupoResponse,
 } from "@src/common/interface/grupo";
-import GrupoPesquisa from "@src/component/grupo/grupo-pesquisa";
-import GrupoLista from "@src/component/grupo/grupo-lista";
-import BtnGoToGrupoCriar from "@src/component/common/navegacao/btn-go-to-grupo-criar";
+import GrupoPesquisa from "@src/feature/grupo/components/grupo-pesquisa";
+import GrupoLista from "@src/feature/grupo/components/grupo-lista";
+import BtnGoToGrupoCriar from "@src/shared/components/navegacao/btn-go-to-grupo-criar";
 import { makeGrupoService } from "@src/service/grupo.service";
 
 const grupoService = makeGrupoService()

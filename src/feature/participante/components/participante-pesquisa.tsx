@@ -1,7 +1,7 @@
 import { useState, type Dispatch, type SetStateAction } from "react";
-import { InputCpf } from "@src/component/common/inputs/input-cpf";
-import { InputNome } from "@src/component/common/inputs/input-nome";
-import { InputPisNis } from "@src/component/common/inputs/input-pis-nis";
+import { InputCpf } from "@src/shared/components/inputs/input-cpf";
+import { InputNome } from "@src/shared/components/inputs/input-nome";
+import { InputPisNis } from "@src/shared/components/inputs/input-pis-nis";
 import { makeParticipanteService } from "@src/service/participante/participante.service";
 import type { ParticipanteResponse } from "@src/service/participante/participante.response";
 

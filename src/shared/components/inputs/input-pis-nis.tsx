@@ -1,4 +1,4 @@
-import { Text, type TextCustomEvent } from "@src/component/common/inputs/raw/text"
+import { Text, type TextCustomEvent } from "@src/shared/components/inputs/raw/text"
 
 type InputPisNisProps = {
     onChange?: (e: TextCustomEvent) => void,

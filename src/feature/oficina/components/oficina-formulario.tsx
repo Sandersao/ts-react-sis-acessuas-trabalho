@@ -3,11 +3,11 @@ import {
   OficinaFormRequest,
   type OficinaResponse,
 } from "@src/common/interface/oficina";
-import { InputNome } from "@src/component/common/inputs/input-nome";
-import { InputArgumento } from "@src/component/common/inputs/input-argumento";
+import { InputNome } from "@src/shared/components/inputs/input-nome";
+import { InputArgumento } from "@src/shared/components/inputs/input-argumento";
 import { mapperOficinaFormRequestToOficinaResponse } from "@src/common/mapper/mapper.oficina-form-request-to-oficina-response";
-import { DateField } from "@src/component/common/inputs/raw/date";
-import { IntegerField } from "@src/component/common/inputs/raw/integer";
+import { DateField } from "@src/shared/components/inputs/raw/date";
+import { IntegerField } from "@src/shared/components/inputs/raw/integer";
 
 type OficinaFormularioProps = {
   id?: string;
