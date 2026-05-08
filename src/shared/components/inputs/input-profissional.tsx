@@ -29,9 +29,11 @@ export default function InputProfissional({
     let profissionalList = profissionalListMock.filter(
       (o) => !removedIdList.includes(o.id)
     );
-    profissionalList = profissionalList.filter((profissional) => {
-      return profissional.vinculo?.orgaoId === Number.parseInt(orgaoId!);
-    });
+    if(orgaoId){
+      profissionalList = profissionalList.filter((profissional) => {
+        return profissional.vinculo?.orgaoId === Number.parseInt(orgaoId);
+      });
+    }
     if (formacaoList.length > 0) {
       profissionalList = profissionalList.filter((profissional) =>
         formacaoList.includes(profissional.formacao)

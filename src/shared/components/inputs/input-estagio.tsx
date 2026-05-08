@@ -7,7 +7,7 @@ type EstagioProps = {
   onChange?: (e: SelectCustomEvent) => void;
 };
 
-export default function InputEstagio({ label, value, onChange }: EstagioProps) {
+export default function InputEstagio({ label, value, onChange }: Readonly<EstagioProps>) {
   const optionList = grupoEstagioList;
   return (
     <Select
