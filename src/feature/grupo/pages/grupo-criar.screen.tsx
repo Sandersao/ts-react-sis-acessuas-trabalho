@@ -69,7 +69,7 @@ const persistir = async (
   while (participanteListInterno === undefined && tryCount < tryMax) {
     participanteListInterno = await participanteService.vincular(
       participanteList.map((p) =>
-        mapperParticipanteResponseToParticipanteVinculoRequest(grupo.id!, p)
+        mapperParticipanteResponseToParticipanteVinculoRequest(grupo.id, p)
       )
     );
   }

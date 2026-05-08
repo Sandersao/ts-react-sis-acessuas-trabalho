@@ -32,7 +32,7 @@ export interface GrupoResponse {
 }
 
 export interface GrupoCadastrarRequest {
-    id?: UUID
+    id: UUID
     nome?: string
     vigenciaId?: UUID
     coordenadorId?: UUID

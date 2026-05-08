@@ -21,7 +21,7 @@ class GrupoService {
     return new Promise((resolve) => {
       setTimeout(() => {
         resolve({
-          id: grupo.id!,
+          id: grupo.id,
           nome: grupo.nome!,
           vigenciaId: grupo.vigenciaId!,
           estagioId: 1,
