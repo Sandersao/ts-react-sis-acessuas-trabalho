@@ -21,6 +21,8 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
+
+    /* Path fixing*/
     "baseUrl": ".",
     "paths": {
       "@src/*": ["src/*"]
